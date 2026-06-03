@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { documentos, type TenantDetail } from "@/lib/mock-data";
+import { conciliacion, documentos, type TenantDetail } from "@/lib/mock-data";
 import { cn, formatCLP } from "@/lib/utils";
 import { Card } from "@/components/ui";
 import { LiquidacionPreview, ContratoPreview } from "@/components/doc-previews";
+import { ConciliacionModal } from "@/components/conciliacion-modal";
 import { IconX, IconArrowLeft, IconChevronRight } from "@/components/icons";
 
 type Empleado = TenantDetail["rrhh"]["empleados"][number];
@@ -57,9 +58,28 @@ function Row({ cols }: { cols: [string, string, string?] }) {
 function Finanzas({ detail }: { detail: TenantDetail }) {
   const f = detail.finanzas;
   const max = Math.max(...f.flujo.flatMap((d) => [d.ingresos, d.egresos]));
+  const [concil, setConcil] = useState(false);
+  const sinConciliar = conciliacion.filter((m) => !m.conciliado).length;
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <Card className="p-5 lg:col-span-2">
+    <>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card className="flex items-center justify-between p-5 lg:col-span-2">
+          <div>
+            <h3 className="text-sm font-medium text-fg-primary">Conciliación bancaria · mayo</h3>
+            <p className="mt-1 text-sm text-fg-secondary">
+              {conciliacion.length - sinConciliar} conciliados ·{" "}
+              <span className="font-medium text-danger-strong">{sinConciliar} sin conciliar</span>
+            </p>
+          </div>
+          <button
+            onClick={() => setConcil(true)}
+            className="focus-ring shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]"
+          >
+            Ver conciliación
+          </button>
+        </Card>
+
+        <Card className="p-5 lg:col-span-2">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-medium text-fg-primary">Flujo de caja · mayo</h3>
           <div className="flex gap-4 text-xs text-fg-tertiary">
@@ -106,7 +126,9 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
           ))}
         </div>
       </Card>
-    </div>
+      </div>
+      {concil && <ConciliacionModal cliente={detail.razonSocial} onClose={() => setConcil(false)} />}
+    </>
   );
 }
 

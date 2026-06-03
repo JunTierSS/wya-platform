@@ -415,6 +415,30 @@ export const precierreChecks: PreCierreCheck[] = [
   { id: "f29", label: "F29 de mayo calculado, listo para revisión", resultado: "ok" },
 ];
 
+export interface MovimientoBancario {
+  id: string;
+  fecha: string;
+  descripcion: string;
+  monto: number;
+  tipo: "abono" | "cargo";
+  conciliado: boolean;
+  documento?: string;
+}
+
+// Cartola de mayo (Clay). 3 sin conciliar > $500.000 = inconsistencia plantada #4.
+export const conciliacion: MovimientoBancario[] = [
+  { id: "m1", fecha: "10-05", descripcion: "Abono Eventos Cordillera SpA", monto: 5200000, tipo: "abono", conciliado: true, documento: "Factura emitida 1180" },
+  { id: "m2", fecha: "05-05", descripcion: "Arriendo local comercial", monto: 1200000, tipo: "cargo", conciliado: false },
+  { id: "m3", fecha: "12-05", descripcion: "Pago Distribuidora Carnes Sur", monto: 1428000, tipo: "cargo", conciliado: true, documento: "Factura 5001 · TRX-9001" },
+  { id: "m4", fecha: "08-05", descripcion: "Transferencia sin glosa", monto: 620000, tipo: "cargo", conciliado: false },
+  { id: "m5", fecha: "15-05", descripcion: "Pago Comercial El Trigo", monto: 535500, tipo: "cargo", conciliado: true, documento: "Factura 5002" },
+  { id: "m6", fecha: "21-05", descripcion: "Pago Bebidas del Sur", monto: 928200, tipo: "cargo", conciliado: true, documento: "Factura 5003 · TRX-9002" },
+  { id: "m7", fecha: "22-05", descripcion: "Pago Distribuidora Carnes Sur (folio 4521)", monto: 714000, tipo: "cargo", conciliado: false },
+  { id: "m8", fecha: "24-05", descripcion: "Abono Hotel Plaza Sur", monto: 3100000, tipo: "abono", conciliado: true, documento: "Factura emitida 1181" },
+  { id: "m9", fecha: "28-05", descripcion: "Cuenta de electricidad (Enel)", monto: 340000, tipo: "cargo", conciliado: true, documento: "Servicio básico" },
+  { id: "m10", fecha: "31-05", descripcion: "Pago de remuneraciones", monto: 1863000, tipo: "cargo", conciliado: true, documento: "Liquidaciones mayo · TRX-9003" },
+];
+
 export function getTenant(id: string): TenantSummary | undefined {
   return tenants.find((t) => t.id === id);
 }
