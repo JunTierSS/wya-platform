@@ -124,16 +124,19 @@ function Rrhh({ detail }: { detail: TenantDetail }) {
         <p className="mt-1 text-2xl font-semibold tabular-nums text-fg-primary">{formatCLP(r.costoRemuneraciones)}</p>
       </Card>
       <Card className="p-5 lg:col-span-3">
-        <h3 className="mb-3 text-sm font-medium text-fg-primary">Empleados</h3>
-        <div className="space-y-1">
+        <div className="mb-3 flex items-baseline justify-between gap-2">
+          <h3 className="text-sm font-medium text-fg-primary">Empleados</h3>
+          <span className="text-xs text-fg-tertiary">Toca un empleado para ver su ficha</span>
+        </div>
+        <div className="space-y-2">
           {r.empleados.map((e) => (
             <button
               key={e.rut}
               onClick={() => setSel(e)}
-              className="focus-ring flex w-full items-center justify-between gap-4 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-bg-secondary"
+              className="focus-ring group flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-line bg-bg-secondary px-4 py-3 text-left text-sm transition-all hover:border-prominent hover:bg-bg-tertiary hover:shadow-sm"
             >
               <div className="min-w-0">
-                <span className="text-fg-primary">{e.nombre}</span>
+                <span className="font-medium text-fg-primary transition-colors group-hover:text-accent">{e.nombre}</span>
                 <span className="ml-2 font-mono text-xs text-fg-tertiary">{e.rut}</span>
               </div>
               <div className="flex items-center gap-3">
@@ -146,7 +149,10 @@ function Rrhh({ detail }: { detail: TenantDetail }) {
                 >
                   {e.atrasos} atrasos
                 </span>
-                <IconChevronRight className="h-4 w-4 text-fg-tertiary" />
+                <span className="flex items-center gap-1 text-xs font-medium text-accent">
+                  <span className="hidden sm:inline">Ver ficha</span>
+                  <IconChevronRight className="h-4 w-4" />
+                </span>
               </div>
             </button>
           ))}
