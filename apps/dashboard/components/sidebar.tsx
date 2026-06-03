@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconGrid, IconReport, IconBell, IconCalendar, IconSettings, IconShield } from "@/components/icons";
+import { IconGrid, IconReport, IconBell, IconCalendar, IconSettings, IconShield, IconFolder } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { digestAlertas } from "@/lib/mock-data";
 
 const nav = [
   { href: "/", label: "Cartera", icon: IconGrid },
+  { href: "/documentos", label: "Documentos", icon: IconFolder },
   { href: "/reportes", label: "Reportes", icon: IconReport },
   { href: "/alertas", label: "Alertas", icon: IconBell, badge: digestAlertas.length },
   { href: "/calendario", label: "Calendario", icon: IconCalendar },

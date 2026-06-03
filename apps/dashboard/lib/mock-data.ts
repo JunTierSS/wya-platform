@@ -304,6 +304,76 @@ export const digestAlertas: DigestAlerta[] = [
   },
 ];
 
+export type DocTipo =
+  | "factura"
+  | "nota_credito"
+  | "boleta_honorarios"
+  | "liquidacion"
+  | "comprobante_transferencia"
+  | "cartola";
+
+export type DocFuente = "SII" | "Talana" | "Chipax" | "Clay";
+
+export interface DocItem {
+  glosa: string;
+  cantidad?: number;
+  precio?: number;
+  total: number;
+}
+
+export interface Documento {
+  id: string;
+  tipo: DocTipo;
+  fuente: DocFuente;
+  folio: string;
+  fecha: string;
+  periodo: string;
+  contraparte: string;
+  monto: number;
+  estado?: string;
+  detalle?: {
+    razonEmisor?: string;
+    rutEmisor?: string;
+    razonReceptor?: string;
+    rutReceptor?: string;
+    neto?: number;
+    iva?: number;
+    items?: DocItem[];
+    empleado?: string;
+    rutEmpleado?: string;
+    cargo?: string;
+    haberes?: { glosa: string; monto: number }[];
+    descuentos?: { glosa: string; monto: number }[];
+    liquido?: number;
+    banco?: string;
+    glosa?: string;
+    referencia?: string;
+  };
+}
+
+const RAZON_A = "Restaurante Sabor SpA";
+
+export const documentos: Documento[] = [
+  { id: "doc-f-5001", tipo: "factura", fuente: "SII", folio: "5001", fecha: "2026-05-04", periodo: "2026-05", contraparte: "Distribuidora Carnes Sur SpA", monto: 1428000, estado: "Recibida", detalle: { razonEmisor: "Distribuidora Carnes Sur SpA", rutEmisor: "76.222.333-3", razonReceptor: RAZON_A, rutReceptor: TENANT_A_RUT, neto: 1200000, iva: 228000, items: [{ glosa: "Carne vacuno premium", cantidad: 80, precio: 12000, total: 960000 }, { glosa: "Cerdo despostado", cantidad: 40, precio: 6000, total: 240000 }] } },
+  { id: "doc-f-5002", tipo: "factura", fuente: "SII", folio: "5002", fecha: "2026-05-11", periodo: "2026-05", contraparte: "Comercial El Trigo Ltda", monto: 535500, estado: "Recibida", detalle: { razonEmisor: "Comercial El Trigo Ltda", rutEmisor: "77.888.999-4", razonReceptor: RAZON_A, rutReceptor: TENANT_A_RUT, neto: 450000, iva: 85500, items: [{ glosa: "Harina sin polvos 50kg", cantidad: 30, precio: 15000, total: 450000 }] } },
+  { id: "doc-f-5003", tipo: "factura", fuente: "SII", folio: "5003", fecha: "2026-05-19", periodo: "2026-05", contraparte: "Bebidas del Sur SpA", monto: 928200, estado: "Recibida", detalle: { razonEmisor: "Bebidas del Sur SpA", rutEmisor: "78.123.456-7", razonReceptor: RAZON_A, rutReceptor: TENANT_A_RUT, neto: 780000, iva: 148200, items: [{ glosa: "Bebidas y jugos surtidos", cantidad: 120, precio: 6500, total: 780000 }] } },
+  { id: "doc-f-4521", tipo: "factura", fuente: "SII", folio: "4521", fecha: "2026-05-22", periodo: "2026-05", contraparte: "Distribuidora Carnes Sur SpA", monto: 714000, estado: "Sin conciliar", detalle: { razonEmisor: "Distribuidora Carnes Sur SpA", rutEmisor: "76.222.333-3", razonReceptor: RAZON_A, rutReceptor: TENANT_A_RUT, neto: 600000, iva: 114000, items: [{ glosa: "Carne vacuno premium", cantidad: 50, precio: 12000, total: 600000 }] } },
+  { id: "doc-f-1180", tipo: "factura", fuente: "SII", folio: "1180", fecha: "2026-05-09", periodo: "2026-05", contraparte: "Eventos Cordillera SpA", monto: 5200000, estado: "Emitida", detalle: { razonEmisor: RAZON_A, rutEmisor: TENANT_A_RUT, razonReceptor: "Eventos Cordillera SpA", rutReceptor: "76.444.555-6", neto: 4369748, iva: 830252, items: [{ glosa: "Servicio de banquetería evento corporativo", cantidad: 1, precio: 4369748, total: 4369748 }] } },
+  { id: "doc-f-1181", tipo: "factura", fuente: "SII", folio: "1181", fecha: "2026-05-23", periodo: "2026-05", contraparte: "Hotel Plaza Sur", monto: 3100000, estado: "Emitida", detalle: { razonEmisor: RAZON_A, rutEmisor: TENANT_A_RUT, razonReceptor: "Hotel Plaza Sur S.A.", rutReceptor: "96.777.888-9", neto: 2605042, iva: 494958, items: [{ glosa: "Catering mensual (cena buffet)", cantidad: 1, precio: 2605042, total: 2605042 }] } },
+  { id: "doc-nc-58", tipo: "nota_credito", fuente: "SII", folio: "58", fecha: "2026-05-27", periodo: "2026-05", contraparte: "Hotel Plaza Sur", monto: 420000, estado: "Emitida", detalle: { razonEmisor: RAZON_A, rutEmisor: TENANT_A_RUT, razonReceptor: "Hotel Plaza Sur S.A.", rutReceptor: "96.777.888-9", neto: 352941, iva: 67059, referencia: "Anula parcial factura 1181", items: [{ glosa: "Descuento por servicio no prestado", cantidad: 1, precio: 352941, total: 352941 }] } },
+  { id: "doc-bh-312", tipo: "boleta_honorarios", fuente: "SII", folio: "312", fecha: "2026-05-15", periodo: "2026-05", contraparte: "Asesorías Contables Vera", monto: 450000, estado: "Recibida", detalle: { razonEmisor: "Asesorías Contables Vera EIRL", rutEmisor: "16.789.012-3", glosa: "Asesoría contable mayo" } },
+  { id: "doc-bh-313", tipo: "boleta_honorarios", fuente: "SII", folio: "313", fecha: "2026-05-20", periodo: "2026-05", contraparte: "Daniela Fuentes (diseño)", monto: 280000, estado: "Recibida", detalle: { razonEmisor: "Daniela Fuentes", rutEmisor: "18.234.567-8", glosa: "Diseño de carta y menú" } },
+  { id: "doc-liq-juan", tipo: "liquidacion", fuente: "Talana", folio: "L-001", fecha: "2026-05-31", periodo: "2026-05", contraparte: "Juan Pérez", monto: 700000, estado: "Pagada", detalle: { empleado: "Juan Pérez", rutEmpleado: "12.345.678-5", cargo: "Cocinero", haberes: [{ glosa: "Sueldo base", monto: 750000 }, { glosa: "Gratificación legal", monto: 100000 }], descuentos: [{ glosa: "AFP Habitat", monto: 85000 }, { glosa: "Salud Fonasa", monto: 59500 }, { glosa: "Seguro cesantía", monto: 5500 }], liquido: 700000 } },
+  { id: "doc-liq-maria", tipo: "liquidacion", fuente: "Talana", folio: "L-002", fecha: "2026-05-31", periodo: "2026-05", contraparte: "María Soto", monto: 515000, estado: "Pagada", detalle: { empleado: "María Soto", rutEmpleado: "9.876.543-3", cargo: "Garzona", haberes: [{ glosa: "Sueldo base", monto: 540000 }, { glosa: "Gratificación legal", monto: 80000 }], descuentos: [{ glosa: "AFP ProVida", monto: 62000 }, { glosa: "Salud Fonasa", monto: 38000 }, { glosa: "Seguro cesantía", monto: 5000 }], liquido: 515000 } },
+  { id: "doc-liq-ana", tipo: "liquidacion", fuente: "Talana", folio: "L-003", fecha: "2026-05-31", periodo: "2026-05", contraparte: "Ana Rojas", monto: 648000, estado: "Pagada", detalle: { empleado: "Ana Rojas", rutEmpleado: "15.555.444-4", cargo: "Administración", haberes: [{ glosa: "Sueldo base", monto: 680000 }, { glosa: "Gratificación legal", monto: 100000 }], descuentos: [{ glosa: "AFP Cuprum", monto: 80000 }, { glosa: "Salud Banmédica", monto: 47000 }, { glosa: "Seguro cesantía", monto: 5000 }], liquido: 648000 } },
+  { id: "doc-tr-9001", tipo: "comprobante_transferencia", fuente: "Chipax", folio: "TRX-9001", fecha: "2026-05-12", periodo: "2026-05", contraparte: "Distribuidora Carnes Sur SpA", monto: 1428000, estado: "Pagado", detalle: { banco: "Banco de Chile", glosa: "Pago factura 5001", referencia: "76.222.333-3" } },
+  { id: "doc-tr-9002", tipo: "comprobante_transferencia", fuente: "Chipax", folio: "TRX-9002", fecha: "2026-05-21", periodo: "2026-05", contraparte: "Bebidas del Sur SpA", monto: 928200, estado: "Pagado", detalle: { banco: "Banco de Chile", glosa: "Pago factura 5003", referencia: "78.123.456-7" } },
+  { id: "doc-tr-9003", tipo: "comprobante_transferencia", fuente: "Chipax", folio: "TRX-9003", fecha: "2026-05-31", periodo: "2026-05", contraparte: "Remuneraciones mayo", monto: 1863000, estado: "Pagado", detalle: { banco: "Banco de Chile", glosa: "Pago de remuneraciones (3 empleados)" } },
+  { id: "doc-ct-7011", tipo: "cartola", fuente: "Clay", folio: "MOV-7011", fecha: "2026-05-10", periodo: "2026-05", contraparte: "Eventos Cordillera SpA", monto: 5200000, estado: "Abono", detalle: { banco: "Banco de Chile", glosa: "Abono cliente — factura 1180" } },
+  { id: "doc-ct-7012", tipo: "cartola", fuente: "Clay", folio: "MOV-7012", fecha: "2026-05-05", periodo: "2026-05", contraparte: "Inmobiliaria Centro", monto: 1200000, estado: "Cargo", detalle: { banco: "Banco de Chile", glosa: "Arriendo local mayo" } },
+  { id: "doc-ct-7013", tipo: "cartola", fuente: "Clay", folio: "MOV-7013", fecha: "2026-05-28", periodo: "2026-05", contraparte: "Enel Distribución", monto: 340000, estado: "Cargo", detalle: { banco: "Banco de Chile", glosa: "Cuenta de electricidad" } },
+];
+
 export function getTenant(id: string): TenantSummary | undefined {
   return tenants.find((t) => t.id === id);
 }

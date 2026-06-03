@@ -102,3 +102,38 @@ export const IconCheck = ({ className }: P) => (
     <path d="M20 6 9 17l-5-5" />
   </Svg>
 );
+
+export const IconX = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </Svg>
+);
+
+export const IconFolder = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+  </Svg>
+);
+
+export const IconReceipt = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1V2l-2 1-2-1-2 1-2-1-2 1-2-1Z" />
+    <path d="M8 7h8M8 11h8M8 15h5" />
+  </Svg>
+);
+
+export const IconTransfer = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M8 3 4 7l4 4" />
+    <path d="M4 7h16" />
+    <path d="m16 21 4-4-4-4" />
+    <path d="M20 17H4" />
+  </Svg>
+);
+
+export const IconWallet = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2" />
+    <path d="M21 11h-6a2 2 0 0 0 0 4h6v-4Z" />
+  </Svg>
+);
