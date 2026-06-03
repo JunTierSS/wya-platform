@@ -72,7 +72,10 @@ export function ConciliacionModal({ cliente, onClose }: { cliente: string; onClo
                 <span className="w-12 shrink-0 text-xs text-fg-tertiary">{m.fecha}</span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-fg-primary">{m.descripcion}</p>
-                  <p className="truncate text-xs text-fg-tertiary">{m.conciliado ? m.documento : "Sin documento de respaldo"}</p>
+                  <p className="truncate text-xs text-fg-tertiary">
+                    {m.conciliado ? m.documento : "Sin documento de respaldo"}
+                    {m.parte ? ` · pago ${m.parte}` : ""}
+                  </p>
                 </div>
                 <span className={cn("shrink-0 tabular-nums text-sm", m.tipo === "abono" ? "text-success-strong" : "text-fg-primary")}>
                   {m.tipo === "abono" ? "+" : "-"}

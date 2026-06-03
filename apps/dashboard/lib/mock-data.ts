@@ -406,7 +406,7 @@ export const precierreChecks: PreCierreCheck[] = [
   { id: "ventas", label: "Ventas de mayo registradas (RCV ventas cuadra)", resultado: "ok" },
   { id: "compras", label: "Compras de mayo vs DTEs registrados", resultado: "ok" },
   { id: "f4521", label: "Factura folio 4521 ($714.000) en el SII pero no en Clay", resultado: "critico", razon: "El cliente no la envió a Clay.", accion: "Solicitar factura" },
-  { id: "concil", label: "3 movimientos bancarios sin conciliar (sobre $500.000)", resultado: "critico", razon: "Sin match en compras o ventas.", accion: "Revisar en Clay" },
+  { id: "concil", label: "4 movimientos bancarios sin conciliar (sobre $500.000)", resultado: "critico", razon: "Sin documento de respaldo; uno es un abono no identificado (posible venta sin boleta).", accion: "Revisar en Clay" },
   { id: "previred", label: "Cotización Previred de Juan Pérez vs sueldo Talana", resultado: "advertencia", razon: "Cotiza sobre $836.000 con sueldo $850.000 (diferencia $14.000/mes).", accion: "Regularizar" },
   { id: "atrasos", label: "María Soto: 4 atrasos en mayo (umbral 3)", resultado: "advertencia", razon: "Supera el umbral configurado.", accion: "Revisar con cliente" },
   { id: "liq", label: "Liquidaciones de mayo emitidas (3 de 3 empleados)", resultado: "ok" },
@@ -423,9 +423,11 @@ export interface MovimientoBancario {
   tipo: "abono" | "cargo";
   conciliado: boolean;
   documento?: string;
+  parte?: string;
 }
 
-// Cartola de mayo (Clay). 3 sin conciliar > $500.000 = inconsistencia plantada #4.
+// Cartola de mayo (Clay). Incluye movimientos sin conciliar (inconsistencia #4),
+// un pago en 2 transferencias que suman una factura, e ingresos (abonos).
 export const conciliacion: MovimientoBancario[] = [
   { id: "m1", fecha: "10-05", descripcion: "Abono Eventos Cordillera SpA", monto: 5200000, tipo: "abono", conciliado: true, documento: "Factura emitida 1180" },
   { id: "m2", fecha: "05-05", descripcion: "Arriendo local comercial", monto: 1200000, tipo: "cargo", conciliado: false },
@@ -437,6 +439,11 @@ export const conciliacion: MovimientoBancario[] = [
   { id: "m8", fecha: "24-05", descripcion: "Abono Hotel Plaza Sur", monto: 3100000, tipo: "abono", conciliado: true, documento: "Factura emitida 1181" },
   { id: "m9", fecha: "28-05", descripcion: "Cuenta de electricidad (Enel)", monto: 340000, tipo: "cargo", conciliado: true, documento: "Servicio básico" },
   { id: "m10", fecha: "31-05", descripcion: "Pago de remuneraciones", monto: 1863000, tipo: "cargo", conciliado: true, documento: "Liquidaciones mayo · TRX-9003" },
+  { id: "m11", fecha: "18-05", descripcion: "Pago Comercializadora Pacífico", monto: 1380000, tipo: "cargo", conciliado: true, documento: "Factura 6200 · $2.380.000", parte: "1 de 2" },
+  { id: "m12", fecha: "19-05", descripcion: "Pago Comercializadora Pacífico", monto: 1000000, tipo: "cargo", conciliado: true, documento: "Factura 6200 · $2.380.000", parte: "2 de 2" },
+  { id: "m13", fecha: "16-05", descripcion: "Recaudación tarjetas (Transbank)", monto: 1980000, tipo: "abono", conciliado: true, documento: "Liquidación Transbank · mayo" },
+  { id: "m14", fecha: "23-05", descripcion: "Ventas en efectivo (boletas semana 4)", monto: 2400000, tipo: "abono", conciliado: true, documento: "Boletas electrónicas (SII)" },
+  { id: "m15", fecha: "27-05", descripcion: "Depósito no identificado", monto: 850000, tipo: "abono", conciliado: false },
 ];
 
 export function getTenant(id: string): TenantSummary | undefined {
