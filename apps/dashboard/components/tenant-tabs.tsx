@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import type { TenantDetail } from "@/lib/mock-data";
+import { useEffect, useState } from "react";
+import { documentos, type TenantDetail } from "@/lib/mock-data";
 import { cn, formatCLP } from "@/lib/utils";
 import { Card } from "@/components/ui";
+import { LiquidacionPreview, ContratoPreview } from "@/components/doc-previews";
+import { IconX, IconArrowLeft, IconChevronRight } from "@/components/icons";
+
+type Empleado = TenantDetail["rrhh"]["empleados"][number];
 
 const TABS = ["Conta", "RRHH", "Finanzas", "Comercial", "Tributario"] as const;
 type Tab = (typeof TABS)[number];
@@ -108,6 +112,7 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
 
 function Rrhh({ detail }: { detail: TenantDetail }) {
   const r = detail.rrhh;
+  const [sel, setSel] = useState<Empleado | null>(null);
   return (
     <div className="grid gap-5 lg:grid-cols-3">
       <Card className="p-5">
@@ -120,15 +125,19 @@ function Rrhh({ detail }: { detail: TenantDetail }) {
       </Card>
       <Card className="p-5 lg:col-span-3">
         <h3 className="mb-3 text-sm font-medium text-fg-primary">Empleados</h3>
-        <div className="space-y-2">
+        <div className="space-y-1">
           {r.empleados.map((e) => (
-            <div key={e.rut} className="flex items-center justify-between border-b border-line pb-2 text-sm last:border-0 last:pb-0">
-              <div>
+            <button
+              key={e.rut}
+              onClick={() => setSel(e)}
+              className="focus-ring flex w-full items-center justify-between gap-4 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-bg-secondary"
+            >
+              <div className="min-w-0">
                 <span className="text-fg-primary">{e.nombre}</span>
                 <span className="ml-2 font-mono text-xs text-fg-tertiary">{e.rut}</span>
               </div>
-              <div className="flex items-center gap-4">
-                <span className="text-fg-secondary">{e.cargo}</span>
+              <div className="flex items-center gap-3">
+                <span className="hidden text-fg-secondary sm:block">{e.cargo}</span>
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 text-xs",
@@ -137,11 +146,104 @@ function Rrhh({ detail }: { detail: TenantDetail }) {
                 >
                   {e.atrasos} atrasos
                 </span>
+                <IconChevronRight className="h-4 w-4 text-fg-tertiary" />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </Card>
+      {sel && <EmployeeDrawer emp={sel} empresa={detail.razonSocial} onClose={() => setSel(null)} />}
+    </div>
+  );
+}
+
+function EmployeeDrawer({ emp, empresa, onClose }: { emp: Empleado; empresa: string; onClose: () => void }) {
+  const [vista, setVista] = useState<"detalle" | "liquidacion" | "contrato">("detalle");
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const liqDoc = documentos.find((d) => d.tipo === "liquidacion" && d.contraparte === emp.nombre);
+  const rows: [string, string][] = [
+    ["RUT", emp.rut],
+    ["Cargo", emp.cargo],
+    ["Fecha de ingreso", emp.fechaIngreso],
+    ["Sueldo base", formatCLP(emp.sueldoBase)],
+    ["Líquido (mayo)", formatCLP(emp.liquido)],
+    ["AFP", emp.afp],
+    ["Salud / seguro", emp.salud],
+    ["Atrasos (mayo)", String(emp.atrasos)],
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end">
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden />
+      <div role="dialog" aria-modal="true" className="relative flex h-full w-full max-w-lg flex-col border-l border-line bg-bg-primary shadow-lg">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <div>
+            <p className="text-sm font-semibold text-fg-primary">{emp.nombre}</p>
+            <p className="text-xs text-fg-tertiary">
+              {emp.cargo} · {empresa}
+            </p>
+          </div>
+          <button onClick={onClose} className="focus-ring rounded p-1 text-fg-tertiary transition-colors hover:text-fg-primary" aria-label="Cerrar">
+            <IconX className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5">
+          {vista === "detalle" ? (
+            <dl className="space-y-2.5 text-sm">
+              {rows.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4">
+                  <dt className="shrink-0 text-fg-tertiary">{k}</dt>
+                  <dd className="text-right text-fg-primary">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <div>
+              <button
+                onClick={() => setVista("detalle")}
+                className="focus-ring mb-3 inline-flex items-center gap-1.5 rounded text-sm text-fg-secondary transition-colors hover:text-fg-primary"
+              >
+                <IconArrowLeft className="h-4 w-4" /> Volver
+              </button>
+              <div data-theme="light" className="overflow-hidden rounded-lg shadow-lg">
+                {vista === "liquidacion" && liqDoc ? (
+                  <LiquidacionPreview doc={liqDoc} />
+                ) : vista === "contrato" ? (
+                  <ContratoPreview emp={emp} empresa={empresa} />
+                ) : null}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {vista === "detalle" && (
+          <div className="flex items-center gap-2 border-t border-line p-4">
+            {liqDoc && (
+              <button
+                onClick={() => setVista("liquidacion")}
+                className="focus-ring flex-1 rounded-md border border-line px-4 py-2 text-sm text-fg-secondary transition hover:bg-bg-secondary hover:text-fg-primary active:scale-[0.98]"
+              >
+                Ver liquidación
+              </button>
+            )}
+            <button
+              onClick={() => setVista("contrato")}
+              className="focus-ring flex-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]"
+            >
+              Ver contrato
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

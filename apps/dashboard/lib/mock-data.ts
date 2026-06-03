@@ -87,7 +87,17 @@ export interface TenantDetail {
   rrhh: {
     dotacion: number;
     costoRemuneraciones: number;
-    empleados: { nombre: string; rut: string; cargo: string; atrasos: number }[];
+    empleados: {
+      nombre: string;
+      rut: string;
+      cargo: string;
+      atrasos: number;
+      sueldoBase: number;
+      liquido: number;
+      afp: string;
+      salud: string;
+      fechaIngreso: string;
+    }[];
   };
   tributario: {
     f29Estado: string;
@@ -165,9 +175,9 @@ export const tenantADetail: TenantDetail = {
     dotacion: 3,
     costoRemuneraciones: 1863000,
     empleados: [
-      { nombre: "Juan Pérez", rut: "12.345.678-5", cargo: "Cocinero", atrasos: 1 },
-      { nombre: "María Soto", rut: "9.876.543-3", cargo: "Garzona", atrasos: 4 },
-      { nombre: "Ana Rojas", rut: "15.555.444-4", cargo: "Administración", atrasos: 0 },
+      { nombre: "Juan Pérez", rut: "12.345.678-5", cargo: "Cocinero", atrasos: 1, sueldoBase: 750000, liquido: 700000, afp: "Habitat", salud: "Fonasa", fechaIngreso: "2021-06-01" },
+      { nombre: "María Soto", rut: "9.876.543-3", cargo: "Garzona", atrasos: 4, sueldoBase: 540000, liquido: 515000, afp: "ProVida", salud: "Fonasa", fechaIngreso: "2022-01-15" },
+      { nombre: "Ana Rojas", rut: "15.555.444-4", cargo: "Administración", atrasos: 0, sueldoBase: 680000, liquido: 648000, afp: "Cuprum", salud: "Banmédica", fechaIngreso: "2020-09-10" },
     ],
   },
   tributario: {

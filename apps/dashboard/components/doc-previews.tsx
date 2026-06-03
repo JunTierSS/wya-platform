@@ -155,3 +155,49 @@ function Line({ label, value }: { label: string; value: number }) {
     </div>
   );
 }
+
+export function ContratoPreview({
+  emp,
+  empresa,
+}: {
+  emp: { nombre: string; rut: string; cargo: string; fechaIngreso: string; sueldoBase: number };
+  empresa: string;
+}) {
+  return (
+    <div className="rounded-lg border border-line bg-bg-primary p-6 text-fg-primary">
+      <p className="text-center text-sm font-semibold tracking-wide">CONTRATO DE TRABAJO</p>
+      <p className="mt-1 text-center text-xs text-fg-tertiary">Contrato indefinido</p>
+
+      <p className="mt-5 text-sm leading-relaxed text-fg-secondary">
+        En Santiago de Chile, entre <span className="font-medium text-fg-primary">{empresa}</span> (el empleador) y{" "}
+        <span className="font-medium text-fg-primary">{emp.nombre}</span>, RUT {emp.rut} (el trabajador), se conviene el
+        siguiente contrato de trabajo:
+      </p>
+
+      <div className="mt-4 space-y-2 text-sm">
+        <ContratoRow label="Cargo" value={emp.cargo} />
+        <ContratoRow label="Fecha de ingreso" value={emp.fechaIngreso} />
+        <ContratoRow label="Jornada" value="45 horas semanales" />
+        <ContratoRow label="Tipo de contrato" value="Indefinido" />
+        <ContratoRow label="Remuneración bruta" value={`${formatCLP(emp.sueldoBase)} (sueldo base)`} />
+      </div>
+
+      <div className="mt-10 flex justify-between gap-6 text-center text-xs text-fg-tertiary">
+        <div className="flex-1">
+          <div className="mb-1 border-t border-line pt-1">Empleador</div>
+        </div>
+        <div className="flex-1">
+          <div className="mb-1 border-t border-line pt-1">Trabajador</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ContratoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <p>
+      <span className="text-fg-tertiary">{label}:</span> <span className="text-fg-primary">{value}</span>
+    </p>
+  );
+}
