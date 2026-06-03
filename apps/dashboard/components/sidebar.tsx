@@ -4,13 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconGrid, IconReport, IconBell, IconCalendar, IconSettings, IconShield } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { digestAlertas } from "@/lib/mock-data";
 
 const nav = [
   { href: "/", label: "Cartera", icon: IconGrid },
   { href: "/reportes", label: "Reportes", icon: IconReport },
-  { href: "/alertas", label: "Alertas", icon: IconBell, badge: 8 },
+  { href: "/alertas", label: "Alertas", icon: IconBell, badge: digestAlertas.length },
   { href: "/calendario", label: "Calendario", icon: IconCalendar },
-  { href: "/settings", label: "Settings", icon: IconSettings },
+  { href: "/settings", label: "Ajustes", icon: IconSettings },
 ];
 
 export function Sidebar() {

@@ -252,6 +252,58 @@ export const quickPrompts = [
   "¿Qué falta para cerrar mayo?",
 ];
 
+export interface DigestAlerta {
+  severidad: "rojo" | "amarillo";
+  tenant: string;
+  tenantId: string;
+  titulo: string;
+  detalle: string;
+  accion: string;
+}
+
+export const digestAlertas: DigestAlerta[] = [
+  {
+    severidad: "rojo",
+    tenant: "Restaurante Sabor SpA",
+    tenantId: TENANT_A_ID,
+    titulo: "Cotización Previred bajo el sueldo declarado",
+    detalle: "Juan Pérez: sueldo $850.000 en Talana vs renta imponible $836.000 en Previred. Diferencia $14.000/mes.",
+    accion: "Regularizar antes del pago de cotizaciones (10-jun).",
+  },
+  {
+    severidad: "rojo",
+    tenant: "Constructora Cerros Ltda.",
+    tenantId: "22222222-2222-4222-8222-222222222222",
+    titulo: "F29 de mayo sin preparar",
+    detalle: "Quedan 3 días para el vencimiento (12-jun) y faltan documentos de respaldo.",
+    accion: "Iniciar el pre-cierre de Constructora Cerros.",
+  },
+  {
+    severidad: "rojo",
+    tenant: "Constructora Cerros Ltda.",
+    tenantId: "22222222-2222-4222-8222-222222222222",
+    titulo: "5 movimientos bancarios sin conciliar",
+    detalle: "Montos sobre $500.000 sin match en compras o ventas.",
+    accion: "Revisar la conciliación en Clay.",
+  },
+  {
+    severidad: "amarillo",
+    tenant: "Restaurante Sabor SpA",
+    tenantId: TENANT_A_ID,
+    titulo: "Factura en RCV del SII sin reflejar en Clay",
+    detalle: "Folio 4521 ($714.000) aparece en el SII pero no en Clay.",
+    accion: "Solicitar la factura al cliente.",
+  },
+  {
+    severidad: "amarillo",
+    tenant: "Restaurante Sabor SpA",
+    tenantId: TENANT_A_ID,
+    titulo: "Empleada con atrasos sobre el umbral",
+    detalle: "María Soto: 4 atrasos en mayo (umbral configurado en 3).",
+    accion: "Revisar con el cliente.",
+  },
+];
+
 export function getTenant(id: string): TenantSummary | undefined {
   return tenants.find((t) => t.id === id);
 }
