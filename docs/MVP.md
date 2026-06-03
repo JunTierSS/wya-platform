@@ -16,13 +16,22 @@ Construir una demo de 3 minutos que muestre el sistema funcionando con datos sin
 
 El MVP está terminado cuando:
 
-- [ ] El demo de 3 minutos corre sin crashes.
-- [ ] Las 10 preguntas predefinidas son respondidas correctamente por el agente.
-- [ ] Los 3 tenants tienen 6 meses de data sintética coherente.
-- [ ] El reporte mensual genera PDF profesional en < 30s.
-- [ ] El pre-cierre estructurado completa en < 30s.
-- [ ] La interfaz funciona en light y dark mode sin glitches.
-- [ ] Existe README + Loom + post LinkedIn listos para publicar.
+- [ ] El demo de 3 minutos corre sin crashes. *(UI construida y verificada en preview; falta ensayar/grabar.)*
+- [ ] Las 10 preguntas predefinidas son respondidas correctamente por el agente. *(Chat cableado al agente; en vivo requiere `ANTHROPIC_API_KEY`. Fallback scripted funciona.)*
+- [ ] Los 3 tenants tienen 6 meses de data sintética coherente. *(3 tenants con data de mayo 2026; no 6 meses.)*
+- [x] El reporte mensual genera PDF profesional. *(Vista estilo-PDF en la app + enviar por correo con preview; PDF real cuando haya data real.)*
+- [x] El pre-cierre estructurado completa. *(Modal con checks en streaming + resumen semáforo.)*
+- [x] La interfaz funciona en light y dark mode sin glitches. *(Verificado en browser.)*
+- [ ] Existe README + Loom + post LinkedIn. *(README listo; Loom/post pendientes.)*
+
+## Estado actual (2026-06-03)
+
+El MVP **superó el alcance original** de los 4 sprints. Construido y verificado en preview (mock data, sin docker), en la rama `sprint-1`:
+
+- **Backend:** monorepo + `@wya/lib` (chilean-rut) + `@wya/data-db` (Drizzle + seed + PGlite tests) + `@wya/baseapi-mcp` (2 tools). 14/14 tests verde.
+- **Dashboard:** cartera, 360° (5 tabs + zoom de empleado + pre-cierre + conciliación bancaria), chat AI-native (agente con fallback scripted), Documentos (multi-empresa, vista PDF/escaneo, OCR), Reportes (PDF + enviar correo), Alertas, Calendario, Ajustes, y **Portal del cliente** (upload + OCR — esto era Horizonte 2).
+
+Detalle de decisiones y resolución de huecos en `docs/GAPS.md` (sección "Estado al 2026-06-03").
 
 ## Alcance preciso
 

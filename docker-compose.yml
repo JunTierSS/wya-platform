@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wya-postgres
+    environment:
+      POSTGRES_USER: wya
+      POSTGRES_PASSWORD: wya
+      POSTGRES_DB: wya
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./.pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wya -d wya"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

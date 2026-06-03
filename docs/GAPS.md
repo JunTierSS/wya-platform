@@ -1,6 +1,7 @@
 # GAPS.md — Registro de huecos e inconsistencias
 
 > Estado del repo al 2026-06-02: solo documentación, cero código (pre-Sprint 1).
+> **Actualizado 2026-06-03:** Sprint 1 + gran parte de la UI construidos y verificados. Ver "Estado al 2026-06-03" al final del archivo.
 > Este archivo recoge las contradicciones entre docs, las referencias rotas y los
 > huecos de alcance detectados en una lectura cruzada de MVP, PRD, ARCHITECTURE,
 > DESIGN-SYSTEM y ROADMAP. No inventa decisiones: las que son del autor quedan
@@ -120,9 +121,9 @@
 - **Problema:** `docs/DESIGN-SYSTEM.md` §8.3 muestra "✅ Validaciones OK (12 items)" pero el catálogo de los 12 checks no existe.
 - **Acción:** listar los 12 checks concretos para que el flujo sea construible y el demo determinista.
 
-### G16 · Los RUTs de ejemplo tienen dígito verificador inválido
-- **Estado:** abierto.
-- **Problema:** el MVP exige "RUTs válidos" y hay `<Input RUT>` con validación, pero:
+### G16 · Los RUTs de ejemplo tienen dígito verificador inválido — PARCIAL (Sprint 1)
+- **Estado:** PARCIAL → el seed del Sprint 1 usa RUTs con DV válido (Tenant A `77.111.111-4`, Juan Pérez `12.345.678-5`, María Soto `9.876.543-3`, etc.), verificados por `@wya/lib`. Residual: el mockup ASCII de `docs/DESIGN-SYSTEM.md` §8.2 aún muestra `77.111.111-1`; se corrige al construir la vista 360 (Sprint 3).
+- **Problema original:** el MVP exige "RUTs válidos" y hay `<Input RUT>` con validación, pero:
   - `12.345.678-9` (Juan Pérez, inconsistencia 1) → DV correcto es **5**.
   - `77.111.111-1` (Tenant A en el mockup 360°) → DV correcto es **4**.
 - **Acción:** regenerar todos los RUTs de ejemplo con DV válido (usar `packages/lib/chilean-rut`) antes de sembrar.
@@ -141,10 +142,8 @@
   `packages/domain/agents/confirmations.ts`, `.env.example`). Son forward-pointers
   válidos; se crearán cuando toque su sprint.
 
-### G18 · No es repo git, no hay README ni .gitignore
-- **Estado:** abierto.
-- **Problema:** "GitHub público + README" es criterio de éxito del MVP, pero el directorio no está inicializado como repo.
-- **Acción:** `git init` + `.gitignore` de Node/Next al iniciar el Sprint 1.
+### G18 · No es repo git, no hay README ni .gitignore — RESUELTO (2026-06-02)
+- **Estado:** RESUELTO → `git init` hecho, `.gitignore` de Node/Next agregado, `README.md` con runbook escrito. El trabajo del Sprint 1 vive en la rama `sprint-1`.
 
 ### G19 · `DPO` significa dos cosas en el mismo producto
 - **Estado:** abierto.
@@ -156,10 +155,20 @@
 - **Problema:** Clay y Chipax exponen ambos `obtener_movimientos_bancarios`. La inconsistencia 4 (3 movimientos sin conciliar) necesita que se elija en cuál viven.
 - **Acción:** elegir Clay como fuente de verdad bancaria para el MVP (Chipax = flujo/CxC/CxP), o documentar la coexistencia vía `source_platform`.
 
-### G21 · Versiones `latest` + Tremor/shadcn sobre React 19 / Next 15
-- **Estado:** abierto.
-- **Problema:** `latest` en todas las deps + fricción histórica de peer-deps de Tremor/shadcn con React 19 / Next 15.
-- **Acción:** pinear versiones explícitas y verificar compatibilidad de Tremor con React 19 antes del Sprint 1.
+### G21 · Versiones `latest` + Tremor/shadcn sobre React 19 / Next 15 — PARCIAL (Sprint 1)
+- **Estado:** PARCIAL → el Sprint 1 pinea versiones explícitas (Next `15.1.3`, React `19.0.0`, drizzle/zod/vitest fijados; nada de `latest`). Tremor aún no se usa; su compatibilidad con React 19 se evalúa en Sprint 3 (charts).
+
+### G22 · Skeleton parcial del monorepo (desviación de MVP deliverable 2)
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** `MVP.md` deliverable 2 pide "estructura completa de carpetas". El Sprint 1 crea solo los paquetes que usa (`apps/dashboard`, `packages/mcps/baseapi-mcp`, `packages/mcps/shared`, `packages/data/db`, `packages/lib`); el resto del árbol de `ARCHITECTURE.md` §2 se crea cuando llegue su sprint (YAGNI).
+
+### G23 · Tabla `dtes` agregada al schema del Sprint 1
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** `MVP.md` lista el schema del Sprint 1 como `tenants, empleados, liquidaciones`, pero `obtener_rcv_compras` necesita DTEs. Se agregó la tabla `dtes` (fiel a `ARCHITECTURE.md` §4). Adición coherente.
+
+### G24 · PGlite como DB de tests (adición por entorno sin docker)
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** el entorno de dev no tiene docker. La DB de la app sigue siendo Postgres en Docker (G1 intacto), pero los tests corren contra **PGlite** (Postgres in-process, WASM), sin docker. Mismo schema Drizzle. La suite Vitest pasó 14/14 sin docker.
 
 ---
 
@@ -173,3 +182,40 @@ Cuatro decisiones desbloquean el Sprint 1:
 4. **Anclaje temporal** → ✅ Re-anclar a mayo 2026 (ancla del demo ~ 9-jun-2026).
 
 Las 4 decisiones Tier 1 quedaron resueltas el 2026-06-02. El próximo bloqueante ya no es una decisión: es construir el **Sprint 1** (monorepo + Postgres en Docker + Drizzle + seed Tenant A + `baseapi-mcp`).
+
+---
+
+## Estado al 2026-06-03 — qué se construyó
+
+El Sprint 1 (backend) y **gran parte de la UI** están construidos y verificados en preview (mock data, sin docker), en la rama `sprint-1`. Resumen honesto.
+
+**Construido:**
+- **Backend:** monorepo, `@wya/lib`, `@wya/data-db` (schema Drizzle + seed + PGlite tests), `@wya/baseapi-mcp` (2 tools). 14/14 tests verde.
+- **Dashboard (Next 15):** cartera, 360° (5 tabs + zoom de empleado + pre-cierre + conciliación bancaria), chat AI-native, Documentos (multi-empresa, vista PDF/escaneo, OCR), Reportes (PDF + correo con preview), Alertas, Calendario, Ajustes, **Portal del cliente** (upload + OCR).
+
+**Resolución de huecos anteriores:**
+- **G8** (Puppeteer vs react-pdf) → RESUELTO: no se usa ninguno. Los "PDF" (reporte, factura, liquidación, contrato) son **vistas estilo-PDF en la app** (hojas blancas vía `data-theme="light"`), no PDF generados. Ver G27.
+- **G7** (charts) → superado: los charts son barras CSS; Tremor no se usó.
+- **G9** (envío real del reporte) → la UI tiene **preview del correo + envío mock** (no real), consistente con el MVP.
+- **G12** (Conta/utilidad sin tool) → resuelto en la UI: el tab Conta muestra un estado de resultado mock.
+- **G14** (tenants B/C huecos) → resuelto: B y C tienen data (semáforos, documentos).
+- **G15** (12 validaciones del pre-cierre sin enumerar) → RESUELTO: el pre-cierre enumera 10 checks concretos (`precierreChecks`).
+- **G16** (RUTs) → resuelto en el mock: todos los RUTs usados tienen DV válido (verificados con `@wya/lib`). Residual: el mockup ASCII del DESIGN-SYSTEM.
+- **G20** (Clay vs Chipax bancario) → resuelto: Clay = cartola/conciliación, Chipax = flujo/CxC/CxP.
+
+**Decisiones nuevas del build de UI:**
+
+### G25 · La UI lee de mock-data, no de la DB
+El dashboard lee de `apps/dashboard/lib/mock-data.ts` (una sola fuente mock). El data layer real (`baseapi-mcp` → Postgres) está construido y testeado, pero **aún no conectado** a la UI. Conectarlos (reemplazar el mock por queries reales + el agente vía MCPs) es el siguiente paso grande.
+
+### G26 · AppShell condicional
+El portal del cliente (`/portal`) es otra superficie (otro usuario). Un `AppShell` oculta el chrome de analista (sidebar/topbar/chat) en esa ruta, sin reestructurar carpetas.
+
+### G27 · Vista estilo-PDF vía `data-theme="light"`
+En vez de generar PDFs reales (Puppeteer), documentos/reportes/contratos se renderizan como **hojas blancas** dentro de la app, forzando tokens claros con `[data-theme="light"]` aunque el dashboard esté en dark. "Descargar PDF" usa `window.print()`. PDF real = cuando haya data real.
+
+### G28 · Agente cableado con fallback scripted
+El chat y el pre-cierre llaman al agente Claude real (Vercel AI SDK + `@ai-sdk/anthropic`) **si hay `ANTHROPIC_API_KEY`**; si no, caen a un demo scripted. Verificado el fallback (sin key → 503 → demo).
+
+### G29 · Features más allá del MVP original
+Se construyeron piezas que el MVP/ROADMAP ubicaban más adelante: **portal del cliente** (Horizonte 2), **conciliación bancaria**, **zoom de RRHH** (ficha del empleado), **documentos con vista de escaneo**. Son demo-mock y encajan en la visión del PRD.
