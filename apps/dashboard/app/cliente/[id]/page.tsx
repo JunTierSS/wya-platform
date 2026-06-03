@@ -4,6 +4,7 @@ import { getTenant, tenantADetail, TENANT_A_ID, type Alerta } from "@/lib/mock-d
 import { Card, KpiCard, SemaforoBadge, toneMap } from "@/components/ui";
 import { IconArrowLeft } from "@/components/icons";
 import { TenantTabs } from "@/components/tenant-tabs";
+import { PrecierreButton } from "@/components/precierre-button";
 import { cn } from "@/lib/utils";
 
 export default async function Cliente({ params }: { params: Promise<{ id: string }> }) {
@@ -28,9 +29,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
             {tenant.rut} · {tenant.rubro}
           </p>
         </div>
-        <button className="focus-ring shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]">
-          Pre-cierre mayo
-        </button>
+        <PrecierreButton cliente={tenant.razonSocial} periodo="mayo 2026" />
       </div>
 
       {detail ? (

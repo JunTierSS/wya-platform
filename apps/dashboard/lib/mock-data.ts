@@ -384,6 +384,27 @@ export const documentos: Documento[] = [
   { id: "doc-cm-ct", tipo: "cartola", fuente: "Clay", folio: "MOV-3301", fecha: "2026-05-16", periodo: "2026-05", contraparte: "Isapre Consalud", monto: 3400000, estado: "Abono", empresaId: "33333333-3333-4333-8333-333333333333", detalle: { banco: "Banco BCI", glosa: "Abono convenio Isapre" } },
 ];
 
+export interface PreCierreCheck {
+  id: string;
+  label: string;
+  resultado: "ok" | "advertencia" | "critico";
+  razon?: string;
+  accion?: string;
+}
+
+export const precierreChecks: PreCierreCheck[] = [
+  { id: "ventas", label: "Ventas de mayo registradas (RCV ventas cuadra)", resultado: "ok" },
+  { id: "compras", label: "Compras de mayo vs DTEs registrados", resultado: "ok" },
+  { id: "f4521", label: "Factura folio 4521 ($714.000) en el SII pero no en Clay", resultado: "critico", razon: "El cliente no la envió a Clay.", accion: "Solicitar factura" },
+  { id: "concil", label: "3 movimientos bancarios sin conciliar (sobre $500.000)", resultado: "critico", razon: "Sin match en compras o ventas.", accion: "Revisar en Clay" },
+  { id: "previred", label: "Cotización Previred de Juan Pérez vs sueldo Talana", resultado: "advertencia", razon: "Cotiza sobre $836.000 con sueldo $850.000 (diferencia $14.000/mes).", accion: "Regularizar" },
+  { id: "atrasos", label: "María Soto: 4 atrasos en mayo (umbral 3)", resultado: "advertencia", razon: "Supera el umbral configurado.", accion: "Revisar con cliente" },
+  { id: "liq", label: "Liquidaciones de mayo emitidas (3 de 3 empleados)", resultado: "ok" },
+  { id: "cotiz", label: "Cotizaciones Previred declaradas", resultado: "ok" },
+  { id: "bhe", label: "Boletas de honorarios recibidas y registradas", resultado: "ok" },
+  { id: "f29", label: "F29 de mayo calculado, listo para revisión", resultado: "ok" },
+];
+
 export function getTenant(id: string): TenantSummary | undefined {
   return tenants.find((t) => t.id === id);
 }
