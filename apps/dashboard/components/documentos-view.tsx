@@ -232,6 +232,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function Drawer({ doc, onClose }: { doc: Documento; onClose: () => void }) {
   const [preview, setPreview] = useState(false);
+  const [escaneo, setEscaneo] = useState(false);
   const meta = TIPO_META[doc.tipo];
   const canPreview = PREVIEWABLE.includes(doc.tipo);
 
@@ -266,15 +267,55 @@ function Drawer({ doc, onClose }: { doc: Documento; onClose: () => void }) {
 
         <div className="flex-1 overflow-y-auto p-5">
           {preview ? (
-            <>
-              <button
-                onClick={() => setPreview(false)}
-                className="focus-ring mb-4 inline-flex items-center gap-1.5 rounded text-sm text-fg-secondary transition-colors hover:text-fg-primary"
-              >
-                <IconArrowLeft className="h-4 w-4" /> Volver al detalle
-              </button>
-              {doc.tipo === "liquidacion" ? <LiquidacionPreview doc={doc} /> : <FacturaPreview doc={doc} />}
-            </>
+            <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  onClick={() => {
+                    setPreview(false);
+                    setEscaneo(false);
+                  }}
+                  className="focus-ring inline-flex items-center gap-1.5 rounded text-sm text-fg-secondary transition-colors hover:text-fg-primary"
+                >
+                  <IconArrowLeft className="h-4 w-4" /> Volver al detalle
+                </button>
+                <div className="flex items-center gap-2">
+                  {origenOf(doc) === "manual" && (
+                    <div className="flex items-center gap-0.5 rounded-md border border-line p-0.5">
+                      <button
+                        onClick={() => setEscaneo(false)}
+                        className={cn("rounded px-2 py-0.5 text-xs transition-colors", !escaneo ? "bg-bg-tertiary font-medium text-fg-primary" : "text-fg-secondary hover:text-fg-primary")}
+                      >
+                        Documento
+                      </button>
+                      <button
+                        onClick={() => setEscaneo(true)}
+                        className={cn("rounded px-2 py-0.5 text-xs transition-colors", escaneo ? "bg-bg-tertiary font-medium text-fg-primary" : "text-fg-secondary hover:text-fg-primary")}
+                      >
+                        Escaneo
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    onClick={() => window.print()}
+                    className="focus-ring rounded-md border border-line px-2.5 py-1 text-xs text-fg-secondary transition-colors hover:bg-bg-secondary hover:text-fg-primary"
+                  >
+                    Descargar PDF
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative">
+                <div data-theme="light" className={cn("overflow-hidden rounded-lg shadow-lg", escaneo && "rotate-[-0.6deg]")}>
+                  {doc.tipo === "liquidacion" ? <LiquidacionPreview doc={doc} /> : <FacturaPreview doc={doc} />}
+                  {escaneo && <div className="pointer-events-none absolute inset-0 bg-amber-100/25 mix-blend-multiply" aria-hidden />}
+                </div>
+                {escaneo && (
+                  <span className="pointer-events-none absolute right-4 top-4 rotate-6 rounded border-2 border-red-400/70 px-2 py-0.5 text-xs font-bold tracking-wider text-red-500/70">
+                    ESCANEADO · OCR
+                  </span>
+                )}
+              </div>
+            </div>
           ) : (
             <DetalleEstructurado doc={doc} />
           )}
