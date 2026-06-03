@@ -1,56 +1,73 @@
-import { ThemeToggle } from "@/components/theme-toggle";
+import Link from "next/link";
+import { tenants } from "@/lib/mock-data";
+import { Card, KpiCard, SemaforoBadge, StatusDot } from "@/components/ui";
+import { IconChevronRight } from "@/components/icons";
 
-const kpis = [
-  { label: "Clientes", value: "1", hint: "Tenant A seedeado" },
-  { label: "Compras mayo", value: "$3.605.700", hint: "4 DTEs recibidos" },
-  { label: "Empleados", value: "3", hint: "Talana (mock)" },
-  { label: "Proximo deadline", value: "F29 mayo", hint: "en 3 dias" },
+const globalKpis = [
+  { label: "Clientes en cartera", value: "3", hint: "1 nuevo este mes" },
+  { label: "Con alertas críticas", value: "1", hint: "Constructora Cerros" },
+  { label: "Próximo deadline", value: "F29 mayo", delta: "en 3 días", deltaDir: "neutral" as const },
+  { label: "Reportes enviados", value: "1 / 3", hint: "mayo 2026" },
 ];
 
-const estados = [
-  { label: "Al dia", color: "bg-success" },
-  { label: "Advertencia", color: "bg-warning" },
-  { label: "Critico", color: "bg-danger" },
-];
+const indicadores = [
+  { key: "conta", label: "Conta" },
+  { key: "rrhh", label: "RRHH" },
+  { key: "finanzas", label: "Fin." },
+  { key: "tributario", label: "Trib." },
+] as const;
 
-export default function Home() {
+export default function Cartera() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <header className="mb-12 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-fg-primary">WyA Unified Operations</h1>
-          <p className="mt-1 text-sm text-fg-secondary">
-            Sprint 1 — foundation. Design system aplicado en light y dark.
-          </p>
-        </div>
-        <ThemeToggle />
-      </header>
+    <div className="mx-auto max-w-6xl px-8 py-8">
+      <div className="mb-6">
+        <h1 className="text-xl font-semibold text-fg-primary">Cartera de clientes</h1>
+        <p className="mt-1 text-sm text-fg-secondary">3 clientes · sincronizado hace 2h</p>
+      </div>
 
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {kpis.map((k) => (
-          <div key={k.label} className="rounded-lg border border-line bg-bg-secondary p-6">
-            <p className="text-sm text-fg-secondary">{k.label}</p>
-            <p className="mt-2 text-2xl font-semibold tabular-nums text-fg-primary">{k.value}</p>
-            <p className="mt-1 text-xs text-fg-tertiary">{k.hint}</p>
-          </div>
+      <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {globalKpis.map((k) => (
+          <KpiCard key={k.label} {...k} />
         ))}
       </section>
 
-      <section className="mt-10">
-        <h2 className="mb-4 text-sm font-medium text-fg-secondary">Semaforos</h2>
-        <div className="flex gap-6">
-          {estados.map((e) => (
-            <div key={e.label} className="flex items-center gap-2">
-              <span className={`h-2.5 w-2.5 rounded-full ${e.color}`} aria-hidden />
-              <span className="text-sm text-fg-primary">{e.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="mb-4 flex items-center gap-2">
+        <button className="rounded-md bg-bg-tertiary px-3 py-1.5 text-sm font-medium text-fg-primary">Todos</button>
+        <button className="rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
+          Críticos
+        </button>
+        <button className="rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
+          Al día
+        </button>
+      </div>
 
-      <footer className="mt-16 border-t border-line pt-6 text-xs text-fg-tertiary">
-        Placeholder de Sprint 1. Las pantallas reales (cartera, 360, chat) llegan en Sprint 2-3.
-      </footer>
-    </main>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tenants.map((t) => (
+          <Link key={t.id} href={`/cliente/${t.id}`} className="group">
+            <Card className="p-5 transition-shadow hover:shadow-md">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h3 className="truncate font-semibold text-fg-primary group-hover:text-accent">{t.razonSocial}</h3>
+                  <p className="mt-0.5 font-mono text-xs text-fg-tertiary">{t.rut}</p>
+                </div>
+                <SemaforoBadge tone={t.semaforo} />
+              </div>
+              <p className="mt-1 text-xs text-fg-secondary">{t.rubro}</p>
+              <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                <div className="flex gap-3">
+                  {indicadores.map((ind) => (
+                    <div key={ind.key} className="flex items-center gap-1.5">
+                      <StatusDot tone={t.indicadores[ind.key]} />
+                      <span className="text-xs text-fg-tertiary">{ind.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <IconChevronRight className="h-4 w-4 text-fg-tertiary transition-colors group-hover:text-accent" />
+              </div>
+            </Card>
+          </Link>
+        ))}
+      </section>
+    </div>
   );
 }

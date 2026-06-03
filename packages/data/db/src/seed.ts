@@ -20,7 +20,7 @@ export async function seedTenantA(db: Database): Promise<void> {
   const empleados = [
     { externalId: "emp-001", rut: "12.345.678-5", nombre: "Juan Pérez", cargo: "Cocinero", sueldoBase: 850000, fechaIngreso: "2021-06-01" },
     { externalId: "emp-002", rut: "9.876.543-3", nombre: "María Soto", cargo: "Garzona", sueldoBase: 620000, fechaIngreso: "2022-01-15" },
-    { externalId: "emp-003", rut: "15.555.444-1", nombre: "Ana Rojas", cargo: "Administración", sueldoBase: 780000, fechaIngreso: "2020-09-10" },
+    { externalId: "emp-003", rut: "15.555.444-4", nombre: "Ana Rojas", cargo: "Administración", sueldoBase: 780000, fechaIngreso: "2020-09-10" },
   ];
   for (const e of empleados) {
     await db
@@ -34,7 +34,7 @@ export async function seedTenantA(db: Database): Promise<void> {
   const liquidaciones = [
     { externalId: "liq-001-2026-05", empleadoRut: "12.345.678-5", haberes: 850000, descuentos: 150000, liquido: 700000 },
     { externalId: "liq-002-2026-05", empleadoRut: "9.876.543-3", haberes: 620000, descuentos: 105000, liquido: 515000 },
-    { externalId: "liq-003-2026-05", empleadoRut: "15.555.444-1", haberes: 780000, descuentos: 132000, liquido: 648000 },
+    { externalId: "liq-003-2026-05", empleadoRut: "15.555.444-4", haberes: 780000, descuentos: 132000, liquido: 648000 },
   ];
   for (const l of liquidaciones) {
     await db
