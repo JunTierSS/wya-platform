@@ -1,18 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import { chatDemo, quickPrompts, type ChatMessage } from "@/lib/mock-data";
+import { chatDemo, quickPrompts, type ChatMessage, type ToolCallDemo } from "@/lib/mock-data";
 import { IconSend, IconSparkles, IconCheck } from "@/components/icons";
 
 export function ChatSidebar() {
   const [messages, setMessages] = useState<ChatMessage[]>(chatDemo);
   const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function send(text: string) {
+  async function send(text: string) {
     const trimmed = text.trim();
-    if (!trimmed) return;
-    setMessages((m) => [...m, { role: "user", content: trimmed }, cannedReply()]);
+    if (!trimmed || loading) return;
+    const userMsg: ChatMessage = { role: "user", content: trimmed };
+    const history = [...messages, userMsg];
+    setMessages(history);
     setInput("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.map((m) => ({ role: m.role, content: m.content })) }),
+      });
+      if (!res.ok) throw new Error("sin agente en vivo");
+      const reply = (await res.json()) as { content: string; toolCalls?: ToolCallDemo[] };
+      setMessages((m) => [...m, { role: "assistant", content: reply.content, toolCalls: reply.toolCalls }]);
+    } catch {
+      // Sin ANTHROPIC_API_KEY o error del agente -> respuesta de demo (no rompe nada).
+      setMessages((m) => [...m, cannedReply()]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -29,6 +48,7 @@ export function ChatSidebar() {
         {messages.map((m, i) => (
           <ChatBubble key={i} message={m} />
         ))}
+        {loading && <ThinkingBubble />}
       </div>
 
       <div className="border-t border-line p-3">
@@ -55,9 +75,15 @@ export function ChatSidebar() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Pregunta sobre este cliente..."
-            className="flex-1 bg-transparent text-sm text-fg-primary outline-none placeholder:text-fg-tertiary"
+            disabled={loading}
+            className="flex-1 bg-transparent text-sm text-fg-primary outline-none placeholder:text-fg-tertiary disabled:opacity-50"
           />
-          <button type="submit" className="focus-ring rounded p-1 text-accent transition active:scale-95" aria-label="Enviar">
+          <button
+            type="submit"
+            disabled={loading}
+            className="focus-ring rounded p-1 text-accent transition active:scale-95 disabled:opacity-40"
+            aria-label="Enviar"
+          >
             <IconSend className="h-4 w-4" />
           </button>
         </form>
@@ -85,7 +111,7 @@ function ChatBubble({ message }: { message: ChatMessage }) {
         >
           <IconCheck className="h-3.5 w-3.5 text-success" />
           <span className="font-mono text-fg-secondary">{tc.tool}</span>
-          <span className="ml-auto text-fg-tertiary">{tc.ms} ms</span>
+          <span className="ml-auto text-fg-tertiary">{tc.ms != null ? `${tc.ms} ms` : "listo"}</span>
         </div>
       ))}
       <div className="max-w-[92%] rounded-lg rounded-bl-sm border border-line bg-bg-secondary px-3 py-2 text-sm text-fg-primary">
@@ -112,6 +138,16 @@ function Rich({ content }: { content: string }) {
         </p>
       ))}
     </>
+  );
+}
+
+function ThinkingBubble() {
+  return (
+    <div className="flex items-center gap-1.5 px-1 py-1">
+      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-tertiary" />
+      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-tertiary [animation-delay:150ms]" />
+      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-tertiary [animation-delay:300ms]" />
+    </div>
   );
 }
 

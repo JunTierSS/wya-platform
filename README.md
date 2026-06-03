@@ -96,6 +96,20 @@ Reinicia Claude Desktop y pregunta, por ejemplo:
 
 (El UUID es el del Tenant A, fijo y determinista — ver `packages/data/db/src/constants.ts`.)
 
+## Agente del chat (en vivo)
+
+El chat sidebar usa un agente Claude real cuando defines `ANTHROPIC_API_KEY`:
+
+- **Sin key:** el chat funciona en modo demo (respuestas scripted) — nada se rompe.
+- **Con key:** `export ANTHROPIC_API_KEY=...` y `pnpm dev`. El agente (Vercel AI SDK +
+  `@ai-sdk/anthropic`) orquesta 4 tools —`consultar_contribuyente`, `obtener_rcv_compras`,
+  `obtener_liquidaciones`, `consultar_previred`— sobre la misma mock data que la UI.
+  Endpoint: `apps/dashboard/app/api/chat/route.ts`. Modelo configurable con `AGENT_MODEL`
+  (default `claude-sonnet-4-6`).
+
+> Conectar el agente al data layer real (`baseapi-mcp` → Postgres, ya testeado) en vez de
+> al mock-data es el siguiente paso natural.
+
 ## Nota de entorno
 
 Este repo se construyó en una máquina sin docker; por eso los tests usan **PGlite**

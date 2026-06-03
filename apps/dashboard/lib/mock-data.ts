@@ -21,6 +21,7 @@ export interface TenantSummary {
 }
 
 export const TENANT_A_ID = "11111111-1111-4111-8111-111111111111";
+export const TENANT_A_RUT = "77.111.111-4";
 
 export const tenants: TenantSummary[] = [
   {
@@ -206,8 +207,21 @@ export interface ToolCallDemo {
   tool: string;
   label: string;
   estado: "ok";
-  ms: number;
+  ms?: number;
 }
+
+// Datasets que consumen los tools del agente (misma fuente mock que la UI).
+export const liquidacionesMayo = [
+  { rut: "12.345.678-5", nombre: "Juan Pérez", cargo: "Cocinero", haberes: 850000, descuentos: 150000, liquido: 700000 },
+  { rut: "9.876.543-3", nombre: "María Soto", cargo: "Garzona", haberes: 620000, descuentos: 105000, liquido: 515000 },
+  { rut: "15.555.444-4", nombre: "Ana Rojas", cargo: "Administración", haberes: 780000, descuentos: 132000, liquido: 648000 },
+];
+
+export const previredMayo = [
+  { rut: "12.345.678-5", nombre: "Juan Pérez", renta_imponible: 836000, afp: "Habitat", salud: "Fonasa" },
+  { rut: "9.876.543-3", nombre: "María Soto", renta_imponible: 620000, afp: "ProVida", salud: "Fonasa" },
+  { rut: "15.555.444-4", nombre: "Ana Rojas", renta_imponible: 780000, afp: "Cuprum", salud: "Banmédica" },
+];
 
 export interface ChatMessage {
   role: ChatRole;
