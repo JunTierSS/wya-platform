@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { Topbar } from "@/components/topbar";
-import { Sidebar } from "@/components/sidebar";
-import { ChatSidebar } from "@/components/chat-sidebar";
+import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
   title: "WyA Unified Operations",
@@ -19,14 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
-        <div className="flex h-screen flex-col overflow-hidden">
-          <Topbar />
-          <div className="flex min-h-0 flex-1">
-            <Sidebar />
-            <main className="min-w-0 flex-1 overflow-y-auto">{children}</main>
-            <ChatSidebar />
-          </div>
-        </div>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
