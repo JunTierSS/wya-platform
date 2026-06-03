@@ -1,6 +1,7 @@
 # GAPS.md — Registro de huecos e inconsistencias
 
 > Estado del repo al 2026-06-02: solo documentación, cero código (pre-Sprint 1).
+> **Actualizado 2026-06-03:** Sprint 1 + gran parte de la UI construidos y verificados. Ver "Estado al 2026-06-03" al final del archivo.
 > Este archivo recoge las contradicciones entre docs, las referencias rotas y los
 > huecos de alcance detectados en una lectura cruzada de MVP, PRD, ARCHITECTURE,
 > DESIGN-SYSTEM y ROADMAP. No inventa decisiones: las que son del autor quedan
@@ -181,3 +182,40 @@ Cuatro decisiones desbloquean el Sprint 1:
 4. **Anclaje temporal** → ✅ Re-anclar a mayo 2026 (ancla del demo ~ 9-jun-2026).
 
 Las 4 decisiones Tier 1 quedaron resueltas el 2026-06-02. El próximo bloqueante ya no es una decisión: es construir el **Sprint 1** (monorepo + Postgres en Docker + Drizzle + seed Tenant A + `baseapi-mcp`).
+
+---
+
+## Estado al 2026-06-03 — qué se construyó
+
+El Sprint 1 (backend) y **gran parte de la UI** están construidos y verificados en preview (mock data, sin docker), en la rama `sprint-1`. Resumen honesto.
+
+**Construido:**
+- **Backend:** monorepo, `@wya/lib`, `@wya/data-db` (schema Drizzle + seed + PGlite tests), `@wya/baseapi-mcp` (2 tools). 14/14 tests verde.
+- **Dashboard (Next 15):** cartera, 360° (5 tabs + zoom de empleado + pre-cierre + conciliación bancaria), chat AI-native, Documentos (multi-empresa, vista PDF/escaneo, OCR), Reportes (PDF + correo con preview), Alertas, Calendario, Ajustes, **Portal del cliente** (upload + OCR).
+
+**Resolución de huecos anteriores:**
+- **G8** (Puppeteer vs react-pdf) → RESUELTO: no se usa ninguno. Los "PDF" (reporte, factura, liquidación, contrato) son **vistas estilo-PDF en la app** (hojas blancas vía `data-theme="light"`), no PDF generados. Ver G27.
+- **G7** (charts) → superado: los charts son barras CSS; Tremor no se usó.
+- **G9** (envío real del reporte) → la UI tiene **preview del correo + envío mock** (no real), consistente con el MVP.
+- **G12** (Conta/utilidad sin tool) → resuelto en la UI: el tab Conta muestra un estado de resultado mock.
+- **G14** (tenants B/C huecos) → resuelto: B y C tienen data (semáforos, documentos).
+- **G15** (12 validaciones del pre-cierre sin enumerar) → RESUELTO: el pre-cierre enumera 10 checks concretos (`precierreChecks`).
+- **G16** (RUTs) → resuelto en el mock: todos los RUTs usados tienen DV válido (verificados con `@wya/lib`). Residual: el mockup ASCII del DESIGN-SYSTEM.
+- **G20** (Clay vs Chipax bancario) → resuelto: Clay = cartola/conciliación, Chipax = flujo/CxC/CxP.
+
+**Decisiones nuevas del build de UI:**
+
+### G25 · La UI lee de mock-data, no de la DB
+El dashboard lee de `apps/dashboard/lib/mock-data.ts` (una sola fuente mock). El data layer real (`baseapi-mcp` → Postgres) está construido y testeado, pero **aún no conectado** a la UI. Conectarlos (reemplazar el mock por queries reales + el agente vía MCPs) es el siguiente paso grande.
+
+### G26 · AppShell condicional
+El portal del cliente (`/portal`) es otra superficie (otro usuario). Un `AppShell` oculta el chrome de analista (sidebar/topbar/chat) en esa ruta, sin reestructurar carpetas.
+
+### G27 · Vista estilo-PDF vía `data-theme="light"`
+En vez de generar PDFs reales (Puppeteer), documentos/reportes/contratos se renderizan como **hojas blancas** dentro de la app, forzando tokens claros con `[data-theme="light"]` aunque el dashboard esté en dark. "Descargar PDF" usa `window.print()`. PDF real = cuando haya data real.
+
+### G28 · Agente cableado con fallback scripted
+El chat y el pre-cierre llaman al agente Claude real (Vercel AI SDK + `@ai-sdk/anthropic`) **si hay `ANTHROPIC_API_KEY`**; si no, caen a un demo scripted. Verificado el fallback (sin key → 503 → demo).
+
+### G29 · Features más allá del MVP original
+Se construyeron piezas que el MVP/ROADMAP ubicaban más adelante: **portal del cliente** (Horizonte 2), **conciliación bancaria**, **zoom de RRHH** (ficha del empleado), **documentos con vista de escaneo**. Son demo-mock y encajan en la visión del PRD.
