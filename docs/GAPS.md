@@ -120,9 +120,9 @@
 - **Problema:** `docs/DESIGN-SYSTEM.md` §8.3 muestra "✅ Validaciones OK (12 items)" pero el catálogo de los 12 checks no existe.
 - **Acción:** listar los 12 checks concretos para que el flujo sea construible y el demo determinista.
 
-### G16 · Los RUTs de ejemplo tienen dígito verificador inválido
-- **Estado:** abierto.
-- **Problema:** el MVP exige "RUTs válidos" y hay `<Input RUT>` con validación, pero:
+### G16 · Los RUTs de ejemplo tienen dígito verificador inválido — PARCIAL (Sprint 1)
+- **Estado:** PARCIAL → el seed del Sprint 1 usa RUTs con DV válido (Tenant A `77.111.111-4`, Juan Pérez `12.345.678-5`, María Soto `9.876.543-3`, etc.), verificados por `@wya/lib`. Residual: el mockup ASCII de `docs/DESIGN-SYSTEM.md` §8.2 aún muestra `77.111.111-1`; se corrige al construir la vista 360 (Sprint 3).
+- **Problema original:** el MVP exige "RUTs válidos" y hay `<Input RUT>` con validación, pero:
   - `12.345.678-9` (Juan Pérez, inconsistencia 1) → DV correcto es **5**.
   - `77.111.111-1` (Tenant A en el mockup 360°) → DV correcto es **4**.
 - **Acción:** regenerar todos los RUTs de ejemplo con DV válido (usar `packages/lib/chilean-rut`) antes de sembrar.
@@ -141,10 +141,8 @@
   `packages/domain/agents/confirmations.ts`, `.env.example`). Son forward-pointers
   válidos; se crearán cuando toque su sprint.
 
-### G18 · No es repo git, no hay README ni .gitignore
-- **Estado:** abierto.
-- **Problema:** "GitHub público + README" es criterio de éxito del MVP, pero el directorio no está inicializado como repo.
-- **Acción:** `git init` + `.gitignore` de Node/Next al iniciar el Sprint 1.
+### G18 · No es repo git, no hay README ni .gitignore — RESUELTO (2026-06-02)
+- **Estado:** RESUELTO → `git init` hecho, `.gitignore` de Node/Next agregado, `README.md` con runbook escrito. El trabajo del Sprint 1 vive en la rama `sprint-1`.
 
 ### G19 · `DPO` significa dos cosas en el mismo producto
 - **Estado:** abierto.
@@ -156,10 +154,20 @@
 - **Problema:** Clay y Chipax exponen ambos `obtener_movimientos_bancarios`. La inconsistencia 4 (3 movimientos sin conciliar) necesita que se elija en cuál viven.
 - **Acción:** elegir Clay como fuente de verdad bancaria para el MVP (Chipax = flujo/CxC/CxP), o documentar la coexistencia vía `source_platform`.
 
-### G21 · Versiones `latest` + Tremor/shadcn sobre React 19 / Next 15
-- **Estado:** abierto.
-- **Problema:** `latest` en todas las deps + fricción histórica de peer-deps de Tremor/shadcn con React 19 / Next 15.
-- **Acción:** pinear versiones explícitas y verificar compatibilidad de Tremor con React 19 antes del Sprint 1.
+### G21 · Versiones `latest` + Tremor/shadcn sobre React 19 / Next 15 — PARCIAL (Sprint 1)
+- **Estado:** PARCIAL → el Sprint 1 pinea versiones explícitas (Next `15.1.3`, React `19.0.0`, drizzle/zod/vitest fijados; nada de `latest`). Tremor aún no se usa; su compatibilidad con React 19 se evalúa en Sprint 3 (charts).
+
+### G22 · Skeleton parcial del monorepo (desviación de MVP deliverable 2)
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** `MVP.md` deliverable 2 pide "estructura completa de carpetas". El Sprint 1 crea solo los paquetes que usa (`apps/dashboard`, `packages/mcps/baseapi-mcp`, `packages/mcps/shared`, `packages/data/db`, `packages/lib`); el resto del árbol de `ARCHITECTURE.md` §2 se crea cuando llegue su sprint (YAGNI).
+
+### G23 · Tabla `dtes` agregada al schema del Sprint 1
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** `MVP.md` lista el schema del Sprint 1 como `tenants, empleados, liquidaciones`, pero `obtener_rcv_compras` necesita DTEs. Se agregó la tabla `dtes` (fiel a `ARCHITECTURE.md` §4). Adición coherente.
+
+### G24 · PGlite como DB de tests (adición por entorno sin docker)
+- **Estado:** decidido (Sprint 1).
+- **Decisión:** el entorno de dev no tiene docker. La DB de la app sigue siendo Postgres en Docker (G1 intacto), pero los tests corren contra **PGlite** (Postgres in-process, WASM), sin docker. Mismo schema Drizzle. La suite Vitest pasó 14/14 sin docker.
 
 ---
 
