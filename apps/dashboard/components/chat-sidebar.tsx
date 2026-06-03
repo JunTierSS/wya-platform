@@ -38,7 +38,7 @@ export function ChatSidebar() {
               key={q}
               type="button"
               onClick={() => send(q)}
-              className="rounded-full border border-line px-2.5 py-1 text-xs text-fg-secondary transition-colors hover:bg-bg-secondary hover:text-fg-primary"
+              className="focus-ring rounded-full border border-line px-2.5 py-1 text-xs text-fg-secondary transition hover:bg-bg-secondary hover:text-fg-primary active:scale-[0.97]"
             >
               {q}
             </button>
@@ -49,7 +49,7 @@ export function ChatSidebar() {
             e.preventDefault();
             send(input);
           }}
-          className="flex items-center gap-2 rounded-lg border border-line bg-bg-secondary px-3 py-2"
+          className="flex items-center gap-2 rounded-lg border border-line bg-bg-secondary px-3 py-2 transition focus-within:border-accent focus-within:ring-1 focus-within:ring-accent"
         >
           <input
             value={input}
@@ -57,7 +57,7 @@ export function ChatSidebar() {
             placeholder="Pregunta sobre este cliente..."
             className="flex-1 bg-transparent text-sm text-fg-primary outline-none placeholder:text-fg-tertiary"
           />
-          <button type="submit" className="text-accent" aria-label="Enviar">
+          <button type="submit" className="focus-ring rounded p-1 text-accent transition active:scale-95" aria-label="Enviar">
             <IconSend className="h-4 w-4" />
           </button>
         </form>

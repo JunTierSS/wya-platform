@@ -14,7 +14,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
 
   return (
     <div className="mx-auto max-w-6xl px-8 py-8">
-      <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-fg-secondary transition-colors hover:text-fg-primary">
+      <Link href="/" className="focus-ring mb-4 inline-flex items-center gap-1.5 rounded text-sm text-fg-secondary transition-colors hover:text-fg-primary">
         <IconArrowLeft className="h-4 w-4" /> Cartera
       </Link>
 
@@ -28,7 +28,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
             {tenant.rut} · {tenant.rubro}
           </p>
         </div>
-        <button className="shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+        <button className="focus-ring shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]">
           Pre-cierre mayo
         </button>
       </div>

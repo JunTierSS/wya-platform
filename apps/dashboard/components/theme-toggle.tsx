@@ -27,7 +27,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="rounded-md border border-line px-3 py-2 text-sm font-medium text-fg-primary transition-colors hover:bg-bg-tertiary"
+      className="focus-ring rounded-md border border-line px-3 py-2 text-sm font-medium text-fg-primary transition hover:bg-bg-tertiary active:scale-[0.98]"
     >
       {theme === "dark" ? "Modo claro" : "Modo oscuro"}
     </button>

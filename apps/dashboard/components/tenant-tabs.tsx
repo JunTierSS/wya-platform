@@ -20,7 +20,7 @@ export function TenantTabs({ detail }: { detail: TenantDetail }) {
             type="button"
             onClick={() => setTab(t)}
             className={cn(
-              "-mb-px border-b-2 px-3 py-2 text-sm transition-colors",
+              "-mb-px rounded-sm border-b-2 px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
               tab === t
                 ? "border-accent font-medium text-fg-primary"
                 : "border-transparent text-fg-secondary hover:text-fg-primary",

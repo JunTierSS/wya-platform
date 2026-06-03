@@ -30,7 +30,7 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
+                "focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
                 active
                   ? "bg-bg-tertiary font-medium text-fg-primary"
                   : "text-fg-secondary hover:bg-bg-secondary hover:text-fg-primary",

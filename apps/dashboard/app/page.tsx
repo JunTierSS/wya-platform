@@ -32,22 +32,24 @@ export default function Cartera() {
       </section>
 
       <div className="mb-4 flex items-center gap-2">
-        <button className="rounded-md bg-bg-tertiary px-3 py-1.5 text-sm font-medium text-fg-primary">Todos</button>
-        <button className="rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
+        <button className="focus-ring rounded-md bg-bg-tertiary px-3 py-1.5 text-sm font-medium text-fg-primary">Todos</button>
+        <button className="focus-ring rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
           Críticos
         </button>
-        <button className="rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
+        <button className="focus-ring rounded-md px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-bg-secondary">
           Al día
         </button>
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tenants.map((t) => (
-          <Link key={t.id} href={`/cliente/${t.id}`} className="group">
-            <Card className="p-5 transition-shadow hover:shadow-md">
+          <Link key={t.id} href={`/cliente/${t.id}`} className="focus-ring group rounded-lg">
+            <Card className="p-5 transition group-hover:border-prominent group-hover:shadow-md group-active:scale-[0.99]">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="truncate font-semibold text-fg-primary group-hover:text-accent">{t.razonSocial}</h3>
+                  <h3 title={t.razonSocial} className="truncate font-semibold text-fg-primary transition-colors group-hover:text-accent">
+                    {t.razonSocial}
+                  </h3>
                   <p className="mt-0.5 font-mono text-xs text-fg-tertiary">{t.rut}</p>
                 </div>
                 <SemaforoBadge tone={t.semaforo} />
