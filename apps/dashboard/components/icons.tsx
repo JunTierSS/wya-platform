@@ -73,13 +73,6 @@ export const IconSend = ({ className }: P) => (
   </Svg>
 );
 
-export const IconSparkles = ({ className }: P) => (
-  <Svg className={className}>
-    <path d="M12 3l1.7 4.5L18 9l-4.3 1.5L12 15l-1.7-4.5L6 9l4.3-1.5z" />
-    <path d="M19 15l.7 1.8L21.5 18l-1.8.7L19 21l-.7-1.8L16.5 18l1.8-.7z" />
-  </Svg>
-);
-
 export const IconArrowUp = ({ className }: P) => (
   <Svg className={className}>
     <path d="M12 19V5M5 12l7-7 7 7" />

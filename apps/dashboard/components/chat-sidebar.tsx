@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { chatDemo, quickPrompts, type ChatMessage, type ToolCallDemo } from "@/lib/mock-data";
-import { IconSend, IconSparkles, IconCheck } from "@/components/icons";
+import { IconSend, IconCheck } from "@/components/icons";
 
 export function ChatSidebar() {
   const [messages, setMessages] = useState<ChatMessage[]>(chatDemo);
@@ -36,8 +36,8 @@ export function ChatSidebar() {
 
   return (
     <aside className="hidden w-[380px] shrink-0 flex-col border-l border-line bg-bg-primary xl:flex">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <IconSparkles className="h-4 w-4 text-accent" />
+      <div className="flex items-center gap-2.5 border-b border-line px-4 py-3">
+        <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
         <div>
           <p className="text-sm font-semibold text-fg-primary">Asistente</p>
           <p className="text-xs text-fg-tertiary">Restaurante Sabor SpA</p>

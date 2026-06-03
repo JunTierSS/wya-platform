@@ -1,5 +1,5 @@
 import { anthropic } from "@ai-sdk/anthropic";
-import { generateText, tool } from "ai";
+import { generateText, tool, type CoreMessage } from "ai";
 import { z } from "zod";
 import * as data from "@/lib/agent-tools";
 
@@ -17,9 +17,10 @@ export async function POST(req: Request) {
     return Response.json({ error: "no-key" }, { status: 503 });
   }
 
-  let messages: unknown;
+  let messages: CoreMessage[];
   try {
-    ({ messages } = await req.json());
+    const body = (await req.json()) as { messages?: CoreMessage[] };
+    messages = body.messages ?? [];
   } catch {
     return Response.json({ error: "bad-request" }, { status: 400 });
   }
@@ -28,8 +29,7 @@ export async function POST(req: Request) {
     const result = await generateText({
       model: anthropic(process.env.AGENT_MODEL ?? "claude-sonnet-4-6"),
       system: SYSTEM,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      messages: messages as any,
+      messages,
       maxSteps: 5,
       tools: {
         consultar_contribuyente: tool({
