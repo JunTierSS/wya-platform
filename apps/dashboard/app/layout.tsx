@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Dashboard AI-native para consultoras contables chilenas",
 };
 
-const themeInit = `(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const themeInit = `(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var a=localStorage.getItem('accent');if(a&&a!=='azul')document.documentElement.setAttribute('data-accent',a);}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
