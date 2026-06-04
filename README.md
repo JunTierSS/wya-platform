@@ -5,22 +5,39 @@ cada cliente desde plataformas externas (Clay, Softland, Talana, Chipax, Zoho) y
 infraestructura tributaria chilena (SII, Previred, Tesorería vía BaseAPI), operado por
 un agente Claude con tools de lectura y acción.
 
-> **Etapa:** MVP demo. Mock data, single tenant, sin auth real, sin deploy.
+> **Etapa:** MVP demo. Mock data (3 tenants), sin auth real. Deployable a Vercel (ver [Demo](#demo)).
 > Ver [`docs/MVP.md`](docs/MVP.md) para el alcance y [`docs/GAPS.md`](docs/GAPS.md)
 > para el registro de decisiones y huecos.
 
-## Estado: Sprint 1 (foundation + primer MCP)
+## Demo
 
-Lo construido y **verificado** en este sprint:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJunTierSS%2Fwya-platform&root-directory=apps%2Fdashboard&project-name=wya-platform&repository-name=wya-platform)
 
+Demo navegable con **mock data** (no requiere DB ni servicios externos). Recorrido sugerido en [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). El chat usa Claude real con `ANTHROPIC_API_KEY`; sin key, cae a un demo scripted.
+
+<!-- Demo en vivo: pega aqui tu URL de Vercel, ej:  **En vivo:** https://wya-platform.vercel.app -->
+
+## Qué hay construido
+
+**Frontend — demo navegable (mock data), verificado en browser:**
+- **Cartera** — 3 clientes con semáforo de salud y los 4 módulos de un vistazo.
+- **Vista 360°** por cliente — 5 tabs (Conta, RRHH, Finanzas, Comercial, Tributario),
+  ficha del empleado, pre-cierre del período, y conciliación bancaria.
+- **Chat AI-native** — agente Claude con 4 tools; fallback scripted sin API key.
+- **Documentos** — bandeja multi-empresa, vista PDF/escaneo, OCR simulado.
+- **Reportes** — PDF ejecutivo + enviar por correo con preview.
+- **Portal del cliente** — subida de documentos con OCR (otra superficie).
+- Alertas, Calendario, Ajustes. Dark/light en todo.
+
+**Backend — Sprint 1, verificado:**
 - Monorepo pnpm + Turborepo + TypeScript estricto.
-- `@wya/lib` — utilidades RUT chileno (validación + dígito verificador).
-- `@wya/data-db` — schema Drizzle (`tenants`, `empleados`, `liquidaciones`, `dtes`),
-  seed del Tenant A con data coherente de mayo 2026.
-- `@wya/baseapi-mcp` — 2 tools (`consultar_contribuyente`, `obtener_rcv_compras`) con
-  Zod, leyendo de la DB, + entrypoint stdio para Claude Desktop.
-- `@wya/dashboard` — scaffold Next 15 con los tokens del design system y dark mode.
+- `@wya/lib` (RUT chileno), `@wya/data-db` (Drizzle + seed + PGlite),
+  `@wya/baseapi-mcp` (2 tools + entrypoint stdio para Claude Desktop).
 - **Tests: 14/14 verde** (Vitest contra PGlite, sin docker).
+
+> El frontend lee de `apps/dashboard/lib/mock-data.ts`. El data layer real
+> (Postgres vía `baseapi-mcp`, ya testeado) está construido pero **aún no conectado**
+> a la UI — es el siguiente paso (ver `docs/GAPS.md` G25).
 
 ## Stack
 
@@ -68,10 +85,16 @@ pnpm test             # o, sin pnpm: npx vitest run (usa PGlite, no necesita doc
 pnpm dev              # http://localhost:3000
 ```
 
-### Sin Docker
+### Solo el dashboard (el demo, sin docker)
 
-Los **tests no necesitan docker** (corren contra PGlite in-process). Solo la app
-(`pnpm dev` + `pnpm seed`) necesita el Postgres de `docker compose`.
+El dashboard corre con **mock data** — no necesita Postgres ni docker:
+
+```bash
+cd apps/dashboard && npm install && npm run dev   # http://localhost:3000
+```
+
+Postgres (docker) solo hace falta para el seed real y validar el MCP. Los **tests
+tampoco necesitan docker** (corren contra PGlite in-process).
 
 ## Validar el MCP en Claude Desktop
 
