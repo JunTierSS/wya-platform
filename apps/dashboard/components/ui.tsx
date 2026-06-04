@@ -26,7 +26,7 @@ export function SemaforoBadge({ tone, label }: { tone: Semaforo; label?: string 
   const t = toneMap[tone];
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium", t.soft, t.text)}>
-      <span className={cn("h-1.5 w-1.5 rounded-full", t.dot, tone === "rojo" && "pulse-danger")} aria-hidden />
+      <span className={cn("h-1.5 w-1.5 rounded-full", t.dot)} aria-hidden />
       {label ?? t.label}
     </span>
   );
