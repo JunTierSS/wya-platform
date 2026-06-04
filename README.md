@@ -11,11 +11,11 @@ un agente Claude con tools de lectura y acción.
 
 ## Demo
 
+**En vivo:** https://wya-platform.vercel.app
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJunTierSS%2Fwya-platform&root-directory=apps%2Fdashboard&project-name=wya-platform&repository-name=wya-platform)
 
 Demo navegable con **mock data** (no requiere DB ni servicios externos). Recorrido sugerido en [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). El chat usa Claude real con `ANTHROPIC_API_KEY`; sin key, cae a un demo scripted.
-
-<!-- Demo en vivo: pega aqui tu URL de Vercel, ej:  **En vivo:** https://wya-platform.vercel.app -->
 
 ## Qué hay construido
 
