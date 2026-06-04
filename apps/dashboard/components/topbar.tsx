@@ -5,7 +5,7 @@ export function Topbar() {
   return (
     <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-bg-primary px-4">
       <div className="flex items-center gap-2">
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-fg-primary text-xs font-bold text-bg-primary">
+        <div className="bg-accent-gradient flex h-7 w-7 items-center justify-center rounded-md text-xs font-bold text-white shadow-sm">
           W
         </div>
         <span className="text-sm font-semibold text-fg-primary">

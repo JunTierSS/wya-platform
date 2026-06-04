@@ -100,7 +100,7 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
           <h3 className="text-sm font-medium text-fg-primary">Flujo de caja · mayo</h3>
           <div className="flex gap-4 text-xs text-fg-tertiary">
             <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-accent" />
+              <span className="h-2 w-2 rounded-sm bg-accent-gradient" />
               Ingresos
             </span>
             <span className="flex items-center gap-1.5">
@@ -113,7 +113,7 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
           {f.flujo.map((d) => (
             <div key={d.dia} className="flex flex-1 flex-col items-center gap-2">
               <div className="flex h-32 w-full items-end justify-center gap-1.5">
-                <div className="w-4 rounded-t bg-accent" style={{ height: `${(d.ingresos / max) * 100}%` }} />
+                <div className="w-4 rounded-t bg-accent-gradient" style={{ height: `${(d.ingresos / max) * 100}%` }} />
                 <div className="w-4 rounded-t bg-fg-tertiary" style={{ height: `${(d.egresos / max) * 100}%` }} />
               </div>
               <span className="text-xs text-fg-tertiary">{d.dia}</span>
