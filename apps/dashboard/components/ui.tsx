@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { Semaforo } from "@/lib/mock-data";
 import { IconArrowUp, IconArrowDown } from "@/components/icons";
+import { AnimatedNumber } from "@/components/animated-number";
 
 export const toneMap: Record<Semaforo, { dot: string; soft: string; text: string; label: string }> = {
   verde: { dot: "bg-success", soft: "bg-success-soft", text: "text-success-strong", label: "Al día" },
@@ -53,7 +54,9 @@ export function KpiCard({
   return (
     <Card className={cn("p-5", className)} style={style}>
       <p className="text-sm text-fg-secondary">{label}</p>
-      <p className="mt-2 text-xl font-semibold tracking-tight tabular-nums text-fg-primary">{value}</p>
+      <p className="mt-2 text-xl font-semibold tracking-tight tabular-nums text-fg-primary">
+        <AnimatedNumber value={value} />
+      </p>
       <div className="mt-1.5 flex items-center gap-1.5 text-xs">
         {delta && (
           <span className={cn("inline-flex items-center gap-0.5 font-medium", dirColor)}>
