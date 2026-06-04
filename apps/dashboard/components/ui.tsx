@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { Semaforo } from "@/lib/mock-data";
 import { IconArrowUp, IconArrowDown } from "@/components/icons";
@@ -9,8 +9,12 @@ export const toneMap: Record<Semaforo, { dot: string; soft: string; text: string
   rojo: { dot: "bg-danger", soft: "bg-danger-soft", text: "text-danger-strong", label: "Crítico" },
 };
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-lg border border-line bg-bg-secondary", className)}>{children}</div>;
+export function Card({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+  return (
+    <div style={style} className={cn("rounded-lg border border-line bg-bg-secondary", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function StatusDot({ tone }: { tone: Semaforo }) {
@@ -21,7 +25,7 @@ export function SemaforoBadge({ tone, label }: { tone: Semaforo; label?: string 
   const t = toneMap[tone];
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium", t.soft, t.text)}>
-      <span className={cn("h-1.5 w-1.5 rounded-full", t.dot)} aria-hidden />
+      <span className={cn("h-1.5 w-1.5 rounded-full", t.dot, tone === "rojo" && "pulse-danger")} aria-hidden />
       {label ?? t.label}
     </span>
   );
@@ -33,17 +37,21 @@ export function KpiCard({
   delta,
   deltaDir,
   hint,
+  className,
+  style,
 }: {
   label: string;
   value: string;
   delta?: string;
   deltaDir?: "up" | "down" | "neutral";
   hint?: string;
+  className?: string;
+  style?: CSSProperties;
 }) {
   const dirColor =
     deltaDir === "up" ? "text-success-strong" : deltaDir === "down" ? "text-danger-strong" : "text-fg-tertiary";
   return (
-    <Card className="p-5">
+    <Card className={cn("p-5", className)} style={style}>
       <p className="text-sm text-fg-secondary">{label}</p>
       <p className="mt-2 text-xl font-semibold tracking-tight tabular-nums text-fg-primary">{value}</p>
       <div className="mt-1.5 flex items-center gap-1.5 text-xs">

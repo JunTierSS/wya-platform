@@ -26,8 +26,8 @@ export default function Cartera() {
       </div>
 
       <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {globalKpis.map((k) => (
-          <KpiCard key={k.label} {...k} />
+        {globalKpis.map((k, i) => (
+          <KpiCard key={k.label} {...k} className="animate-in-up" style={{ animationDelay: `${i * 60}ms` }} />
         ))}
       </section>
 
@@ -42,9 +42,14 @@ export default function Cartera() {
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
-        {tenants.map((t) => (
-          <Link key={t.id} href={`/cliente/${t.id}`} className="focus-ring group rounded-lg">
-            <Card className="p-5 transition group-hover:border-prominent group-hover:shadow-md group-active:scale-[0.99]">
+        {tenants.map((t, i) => (
+          <Link
+            key={t.id}
+            href={`/cliente/${t.id}`}
+            className="focus-ring group rounded-lg animate-in-up"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
+            <Card className="p-5 transition duration-200 group-hover:-translate-y-0.5 group-hover:border-prominent group-hover:shadow-lg group-active:scale-[0.99]">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h3 title={t.razonSocial} className="line-clamp-2 font-semibold text-fg-primary transition-colors group-hover:text-accent">

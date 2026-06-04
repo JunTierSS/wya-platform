@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { getTenant, tenantADetail, tenantBDetail, tenantCDetail, TENANT_A_ID, TENANT_B_ID, TENANT_C_ID, type Alerta } from "@/lib/mock-data";
 import { Card, KpiCard, SemaforoBadge, toneMap } from "@/components/ui";
@@ -36,8 +37,8 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
       {detail ? (
         <>
           <section className="mb-8 grid grid-cols-2 gap-4 2xl:grid-cols-4">
-            {detail.kpis.map((k) => (
-              <KpiCard key={k.label} {...k} />
+            {detail.kpis.map((k, i) => (
+              <KpiCard key={k.label} {...k} className="animate-in-up" style={{ animationDelay: `${i * 60}ms` }} />
             ))}
           </section>
 
@@ -46,7 +47,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
             {detail.alertas.length > 0 ? (
               <div className="space-y-2">
                 {detail.alertas.map((a, i) => (
-                  <AlertaRow key={i} a={a} />
+                  <AlertaRow key={i} a={a} className="animate-in-up" style={{ animationDelay: `${i * 60}ms` }} />
                 ))}
               </div>
             ) : (
@@ -70,10 +71,10 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
   );
 }
 
-function AlertaRow({ a }: { a: Alerta }) {
+function AlertaRow({ a, className, style }: { a: Alerta; className?: string; style?: CSSProperties }) {
   const tone = toneMap[a.severidad];
   return (
-    <Card className="flex items-start gap-3 p-4">
+    <Card className={cn("flex items-start gap-3 p-4", className)} style={style}>
       <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", tone.dot)} aria-hidden />
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">

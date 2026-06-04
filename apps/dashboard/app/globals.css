@@ -121,6 +121,38 @@ html {
   background: transparent;
 }
 
+/* Entrada slide-only: el reposo es opacity 1 (visible). La animacion solo
+   desplaza; si nunca corre, el contenido igual se ve. Nunca oculta. */
+@keyframes rise-in {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pulse-danger {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-danger) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@layer utilities {
+  .animate-in-up {
+    animation: rise-in var(--duration-slow) var(--ease-default) both;
+  }
+  .pulse-danger {
+    animation: pulse-danger 2s var(--ease-default) infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
