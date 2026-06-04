@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTenant, tenantADetail, TENANT_A_ID, type Alerta } from "@/lib/mock-data";
+import { getTenant, tenantADetail, tenantBDetail, tenantCDetail, TENANT_A_ID, TENANT_B_ID, TENANT_C_ID, type Alerta } from "@/lib/mock-data";
 import { Card, KpiCard, SemaforoBadge, toneMap } from "@/components/ui";
-import { IconArrowLeft } from "@/components/icons";
+import { IconArrowLeft, IconCheck } from "@/components/icons";
 import { TenantTabs } from "@/components/tenant-tabs";
 import { PrecierreButton } from "@/components/precierre-button";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,8 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const tenant = getTenant(id);
   if (!tenant) notFound();
-  const detail = id === TENANT_A_ID ? tenantADetail : null;
+  const detail =
+    id === TENANT_A_ID ? tenantADetail : id === TENANT_B_ID ? tenantBDetail : id === TENANT_C_ID ? tenantCDetail : null;
 
   return (
     <div className="mx-auto max-w-6xl px-8 py-8">
@@ -34,7 +35,7 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
 
       {detail ? (
         <>
-          <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <section className="mb-8 grid grid-cols-2 gap-4 2xl:grid-cols-4">
             {detail.kpis.map((k) => (
               <KpiCard key={k.label} {...k} />
             ))}
@@ -42,11 +43,20 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
 
           <section className="mb-8">
             <h2 className="mb-3 text-sm font-medium text-fg-secondary">Puntos de atención</h2>
-            <div className="space-y-2">
-              {detail.alertas.map((a, i) => (
-                <AlertaRow key={i} a={a} />
-              ))}
-            </div>
+            {detail.alertas.length > 0 ? (
+              <div className="space-y-2">
+                {detail.alertas.map((a, i) => (
+                  <AlertaRow key={i} a={a} />
+                ))}
+              </div>
+            ) : (
+              <Card className="flex items-center gap-3 p-4 text-sm text-fg-secondary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-soft text-success-strong">
+                  <IconCheck className="h-3.5 w-3.5" />
+                </span>
+                Sin puntos de atención. Todo al día este mes.
+              </Card>
+            )}
           </section>
 
           <TenantTabs detail={detail} />

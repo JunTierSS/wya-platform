@@ -22,6 +22,8 @@ export interface TenantSummary {
 
 export const TENANT_A_ID = "11111111-1111-4111-8111-111111111111";
 export const TENANT_A_RUT = "77.111.111-4";
+export const TENANT_B_ID = "22222222-2222-4222-8222-222222222222";
+export const TENANT_C_ID = "33333333-3333-4333-8333-333333333333";
 
 export const tenants: TenantSummary[] = [
   {
@@ -35,7 +37,7 @@ export const tenants: TenantSummary[] = [
     indicadores: { conta: "verde", rrhh: "amarillo", finanzas: "verde", tributario: "amarillo" },
   },
   {
-    id: "22222222-2222-4222-8222-222222222222",
+    id: TENANT_B_ID,
     razonSocial: "Constructora Cerros Ltda.",
     rut: "76.543.210-3",
     rubro: "Construcción",
@@ -45,7 +47,7 @@ export const tenants: TenantSummary[] = [
     indicadores: { conta: "amarillo", rrhh: "verde", finanzas: "rojo", tributario: "rojo" },
   },
   {
-    id: "33333333-3333-4333-8333-333333333333",
+    id: TENANT_C_ID,
     razonSocial: "Centro Médico Salud y Vida SpA",
     rut: "77.999.888-6",
     rubro: "Salud",
@@ -115,6 +117,11 @@ export interface TenantDetail {
     costos: number;
     gastos: number;
     utilidad: number;
+  };
+  conciliacionResumen: {
+    conciliados: number;
+    sinConciliar: number;
+    detalle: boolean;
   };
 }
 
@@ -209,6 +216,191 @@ export const tenantADetail: TenantDetail = {
     gastos: 4910000,
     utilidad: 2340000,
   },
+  conciliacionResumen: { conciliados: 11, sinConciliar: 4, detalle: true },
+};
+
+export const tenantBDetail: TenantDetail = {
+  id: TENANT_B_ID,
+  razonSocial: "Constructora Cerros Ltda.",
+  rut: "76.543.210-3",
+  rubro: "Construcción",
+  kpis: [
+    { label: "Ingresos de mayo", value: "$42.800.000", delta: "-18%", deltaDir: "down", hint: "vs abril (obra detenida)" },
+    { label: "Utilidad neta est.", value: "-$5.600.000", delta: "pérdida", deltaDir: "down", hint: "margen negativo" },
+    { label: "Flujo al cierre", value: "-$8.300.000", delta: "sobregiro", deltaDir: "down", hint: "línea de crédito al límite" },
+    { label: "Próximo deadline", value: "F29 mayo", delta: "en 3 días", deltaDir: "down", hint: "IVA a pagar $6,1M sin caja" },
+  ],
+  alertas: [
+    {
+      severidad: "rojo",
+      titulo: "F29 con IVA a pagar y sin caja para cubrirlo",
+      detalle:
+        "El F29 de mayo arroja $6.140.000 de IVA a pagar (vence 12-jun), pero el saldo bancario está en -$8.300.000. No hay flujo para pagarlo sin renegociar la línea.",
+      fuente: "SII × Clay",
+    },
+    {
+      severidad: "rojo",
+      titulo: "F29 de abril observado por el SII",
+      detalle:
+        "La declaración de abril quedó observada (diferencia en crédito fiscal). Hay que rectificar antes de presentar mayo o se arrastra la observación.",
+      fuente: "SII",
+    },
+    {
+      severidad: "rojo",
+      titulo: "Cliente moroso 90+ días concentra la cobranza",
+      detalle:
+        "Inmobiliaria Vista Andes adeuda $14.200.000 hace 96 días. Representa el 41% de las cuentas por cobrar: si no paga, el flujo de junio también queda en rojo.",
+      fuente: "Chipax",
+    },
+    {
+      severidad: "amarillo",
+      titulo: "Pago a subcontratista sin factura en el RCV",
+      detalle:
+        "Pago a Áridos El Roble ($3.800.000) registrado en Clay, pero la factura afecta no aparece en el RCV de compras del SII. Sin ella no hay crédito fiscal.",
+      fuente: "Clay × SII",
+    },
+    {
+      severidad: "amarillo",
+      titulo: "Finiquito pendiente de pago",
+      detalle: "Finiquito de Pedro Manríquez (jornal, término de obra) por $1.240.000 vence el 6-jun y aún no se cursa el pago.",
+      fuente: "Talana",
+    },
+  ],
+  finanzas: {
+    flujo: [
+      { dia: "01", ingresos: 3200000, egresos: 5800000 },
+      { dia: "08", ingresos: 1800000, egresos: 6400000 },
+      { dia: "15", ingresos: 9500000, egresos: 7200000 },
+      { dia: "22", ingresos: 2100000, egresos: 8900000 },
+      { dia: "29", ingresos: 1400000, egresos: 5600000 },
+    ],
+    cuentasPorCobrar: [
+      { cliente: "Inmobiliaria Vista Andes", monto: 14200000, dias: 96 },
+      { cliente: "Constructora del Maipo", monto: 8600000, dias: 54 },
+      { cliente: "Municipalidad de Colina", monto: 5400000, dias: 38 },
+    ],
+    cuentasPorPagar: [
+      { proveedor: "Cementos Bío Bío", monto: 6300000, vence: "02-jun (vencida)" },
+      { proveedor: "Áridos El Roble", monto: 3800000, vence: "05-jun" },
+      { proveedor: "Ferretería Industrial Sur", monto: 2150000, vence: "16-jun" },
+    ],
+    dso: 72,
+  },
+  rrhh: {
+    dotacion: 5,
+    costoRemuneraciones: 4223000,
+    empleados: [
+      { nombre: "Roberto Cáceres", rut: "16.789.012-1", cargo: "Jefe de obra", atrasos: 0, sueldoBase: 1450000, liquido: 1290000, afp: "Cuprum", salud: "Banmédica", fechaIngreso: "2019-03-04" },
+      { nombre: "Luis Fuentes", rut: "13.456.789-9", cargo: "Capataz", atrasos: 0, sueldoBase: 980000, liquido: 890000, afp: "Habitat", salud: "Fonasa", fechaIngreso: "2020-07-15" },
+      { nombre: "Sergio Díaz", rut: "8.765.432-K", cargo: "Operador maquinaria", atrasos: 0, sueldoBase: 850000, liquido: 780000, afp: "ProVida", salud: "Fonasa", fechaIngreso: "2018-05-20" },
+      { nombre: "Pedro Manríquez", rut: "17.222.333-8", cargo: "Jornal", atrasos: 0, sueldoBase: 620000, liquido: 585000, afp: "Modelo", salud: "Fonasa", fechaIngreso: "2023-11-02" },
+      { nombre: "Carla Núñez", rut: "14.888.777-2", cargo: "Administración de obra", atrasos: 0, sueldoBase: 720000, liquido: 678000, afp: "Habitat", salud: "Consalud", fechaIngreso: "2021-02-10" },
+    ],
+  },
+  tributario: {
+    f29Estado: "Observado",
+    f29Vence: "12-jun-2026",
+    rcvCompras: [
+      { folio: 8801, proveedor: "Cementos Bío Bío", total: 6300000 },
+      { folio: 8802, proveedor: "Arriendo Maquinaria Pesada Ltda", total: 4100000 },
+      { folio: 8803, proveedor: "Áridos El Roble", total: 3800000 },
+      { folio: 8804, proveedor: "Ferretería Industrial Sur", total: 2150000 },
+    ],
+    rcvTotal: 16350000,
+  },
+  comercial: {
+    ventasMes: 42800000,
+    pipeline: [
+      { cliente: "Inmobiliaria Vista Andes", etapa: "Obra en curso", monto: 38000000, riesgo: "Moroso 96 días en Chipax ($14,2M)" },
+      { cliente: "Municipalidad de Colina", etapa: "Licitación", monto: 22000000 },
+    ],
+    topClientes: [
+      { cliente: "Inmobiliaria Vista Andes", monto: 24000000, pct: 41 },
+      { cliente: "Constructora del Maipo", monto: 12000000, pct: 21 },
+      { cliente: "Municipalidad de Colina", monto: 8400000, pct: 14 },
+    ],
+  },
+  conta: {
+    ingresos: 42800000,
+    costos: 36500000,
+    gastos: 11900000,
+    utilidad: -5600000,
+  },
+  conciliacionResumen: { conciliados: 6, sinConciliar: 5, detalle: false },
+};
+
+export const tenantCDetail: TenantDetail = {
+  id: TENANT_C_ID,
+  razonSocial: "Centro Médico Salud y Vida SpA",
+  rut: "77.999.888-6",
+  rubro: "Salud",
+  kpis: [
+    { label: "Ingresos de mayo", value: "$28.900.000", delta: "+6%", deltaDir: "up", hint: "vs abril" },
+    { label: "Utilidad neta est.", value: "$5.780.000", delta: "+9%", deltaDir: "up", hint: "margen 20%" },
+    { label: "Flujo al cierre", value: "$12.400.000", delta: "estable", deltaDir: "neutral", hint: "saldo saludable" },
+    { label: "Próximo deadline", value: "F29 mayo", delta: "lista", deltaDir: "neutral", hint: "sin observaciones" },
+  ],
+  alertas: [],
+  finanzas: {
+    flujo: [
+      { dia: "01", ingresos: 1100000, egresos: 720000 },
+      { dia: "08", ingresos: 980000, egresos: 640000 },
+      { dia: "15", ingresos: 1240000, egresos: 810000 },
+      { dia: "22", ingresos: 1080000, egresos: 700000 },
+      { dia: "29", ingresos: 1320000, egresos: 760000 },
+    ],
+    cuentasPorCobrar: [
+      { cliente: "Isapre Consalud", monto: 3200000, dias: 22 },
+      { cliente: "Fonasa (bonos)", monto: 2100000, dias: 18 },
+      { cliente: "Banmédica", monto: 1450000, dias: 12 },
+    ],
+    cuentasPorPagar: [
+      { proveedor: "Insumos Médicos Andes", monto: 1850000, vence: "15-jun" },
+      { proveedor: "Arriendo equipo imagenología", monto: 1400000, vence: "25-jun" },
+      { proveedor: "Laboratorio Clínico Sur", monto: 980000, vence: "20-jun" },
+    ],
+    dso: 19,
+  },
+  rrhh: {
+    dotacion: 5,
+    costoRemuneraciones: 6945000,
+    empleados: [
+      { nombre: "Dra. Patricia Vergara", rut: "11.222.333-9", cargo: "Directora médica", atrasos: 0, sueldoBase: 2800000, liquido: 2350000, afp: "Cuprum", salud: "Banmédica", fechaIngreso: "2017-04-01" },
+      { nombre: "Dr. Andrés Lagos", rut: "15.678.901-1", cargo: "Médico general", atrasos: 0, sueldoBase: 2200000, liquido: 1880000, afp: "Habitat", salud: "Consalud", fechaIngreso: "2019-08-12" },
+      { nombre: "Carolina Méndez", rut: "10.111.222-5", cargo: "Enfermera jefe", atrasos: 0, sueldoBase: 1250000, liquido: 1120000, afp: "ProVida", salud: "Fonasa", fechaIngreso: "2018-11-05" },
+      { nombre: "Felipe Araya", rut: "18.333.444-1", cargo: "Tecnólogo médico", atrasos: 0, sueldoBase: 1050000, liquido: 950000, afp: "Modelo", salud: "Fonasa", fechaIngreso: "2021-06-20" },
+      { nombre: "Daniela Soto", rut: "9.444.555-8", cargo: "Recepción y administración", atrasos: 0, sueldoBase: 680000, liquido: 645000, afp: "Habitat", salud: "Fonasa", fechaIngreso: "2020-03-15" },
+    ],
+  },
+  tributario: {
+    f29Estado: "Lista para declarar",
+    f29Vence: "12-jun-2026",
+    rcvCompras: [
+      { folio: 9101, proveedor: "Insumos Médicos Andes", total: 1850000 },
+      { folio: 9102, proveedor: "Farmacia Mayorista Central", total: 1320000 },
+      { folio: 9103, proveedor: "Laboratorio Clínico Sur", total: 980000 },
+    ],
+    rcvTotal: 4150000,
+  },
+  comercial: {
+    ventasMes: 28900000,
+    pipeline: [
+      { cliente: "Convenio Empresa Minera del Norte", etapa: "Negociación", monto: 8000000 },
+      { cliente: "Plan preventivo Colegio San Marcos", etapa: "Propuesta", monto: 3500000 },
+    ],
+    topClientes: [
+      { cliente: "Isapre Consalud", monto: 9800000, pct: 34 },
+      { cliente: "Fonasa", monto: 7200000, pct: 25 },
+      { cliente: "Banmédica", monto: 4100000, pct: 14 },
+    ],
+  },
+  conta: {
+    ingresos: 28900000,
+    costos: 14200000,
+    gastos: 8920000,
+    utilidad: 5780000,
+  },
+  conciliacionResumen: { conciliados: 14, sinConciliar: 0, detalle: false },
 };
 
 export type ChatRole = "user" | "assistant";

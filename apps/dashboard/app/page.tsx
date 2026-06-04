@@ -41,13 +41,13 @@ export default function Cartera() {
         </button>
       </div>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
         {tenants.map((t) => (
           <Link key={t.id} href={`/cliente/${t.id}`} className="focus-ring group rounded-lg">
             <Card className="p-5 transition group-hover:border-prominent group-hover:shadow-md group-active:scale-[0.99]">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 title={t.razonSocial} className="truncate font-semibold text-fg-primary transition-colors group-hover:text-accent">
+                  <h3 title={t.razonSocial} className="line-clamp-2 font-semibold text-fg-primary transition-colors group-hover:text-accent">
                     {t.razonSocial}
                   </h3>
                   <p className="mt-0.5 font-mono text-xs text-fg-tertiary">{t.rut}</p>

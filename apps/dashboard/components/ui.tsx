@@ -45,7 +45,7 @@ export function KpiCard({
   return (
     <Card className="p-5">
       <p className="text-sm text-fg-secondary">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tabular-nums text-fg-primary">{value}</p>
+      <p className="mt-2 text-xl font-semibold tracking-tight tabular-nums text-fg-primary">{value}</p>
       <div className="mt-1.5 flex items-center gap-1.5 text-xs">
         {delta && (
           <span className={cn("inline-flex items-center gap-0.5 font-medium", dirColor)}>

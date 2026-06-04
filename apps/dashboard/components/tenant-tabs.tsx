@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { conciliacion, documentos, type TenantDetail } from "@/lib/mock-data";
+import { documentos, type TenantDetail } from "@/lib/mock-data";
 import { cn, formatCLP } from "@/lib/utils";
 import { Card } from "@/components/ui";
 import { LiquidacionPreview, ContratoPreview } from "@/components/doc-previews";
@@ -59,7 +59,7 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
   const f = detail.finanzas;
   const max = Math.max(...f.flujo.flatMap((d) => [d.ingresos, d.egresos]));
   const [concil, setConcil] = useState(false);
-  const sinConciliar = conciliacion.filter((m) => !m.conciliado).length;
+  const cc = detail.conciliacionResumen;
   return (
     <>
       <div className="grid gap-5 lg:grid-cols-2">
@@ -67,16 +67,32 @@ function Finanzas({ detail }: { detail: TenantDetail }) {
           <div>
             <h3 className="text-sm font-medium text-fg-primary">Conciliación bancaria · mayo</h3>
             <p className="mt-1 text-sm text-fg-secondary">
-              {conciliacion.length - sinConciliar} conciliados ·{" "}
-              <span className="font-medium text-danger-strong">{sinConciliar} sin conciliar</span>
+              {cc.conciliados} conciliados ·{" "}
+              {cc.sinConciliar > 0 ? (
+                <span className="font-medium text-danger-strong">{cc.sinConciliar} sin conciliar</span>
+              ) : (
+                <span className="font-medium text-success-strong">todo conciliado</span>
+              )}
             </p>
           </div>
-          <button
-            onClick={() => setConcil(true)}
-            className="focus-ring shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]"
-          >
-            Ver conciliación
-          </button>
+          {cc.detalle ? (
+            <button
+              onClick={() => setConcil(true)}
+              className="focus-ring shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover active:scale-[0.98]"
+            >
+              Ver conciliación
+            </button>
+          ) : (
+            <span
+              className={
+                cc.sinConciliar > 0
+                  ? "shrink-0 rounded-full bg-danger-soft px-2.5 py-1 text-xs font-medium text-danger-strong"
+                  : "shrink-0 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success-strong"
+              }
+            >
+              {cc.sinConciliar > 0 ? "Por conciliar" : "Al día"}
+            </span>
+          )}
         </Card>
 
         <Card className="p-5 lg:col-span-2">
